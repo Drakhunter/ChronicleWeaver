@@ -25,11 +25,18 @@ toast:SetScript("OnDragStop", function(self)
 end)
 
 local function ApplyToastPosition()
-    if ns.db and ns.db.toastPos then
-        local pos = ns.db.toastPos
-        toast:ClearAllPoints()
-        toast:SetPoint(pos.point or "TOP", UIParent, pos.relPoint or "TOP", pos.x or 0, pos.y or -120)
+    local pos = (ns.db and ns.db.toastPos) or { point = "TOP", relPoint = "TOP", x = 0, y = -120 }
+    local point = pos.point or "TOP"
+    local relPoint = pos.relPoint or "TOP"
+    local x = pos.x or 0
+    local y = pos.y or -120
+
+    if ns.Suite and point == "TOP" and relPoint == "TOP" and math.abs(x) <= 40 and math.abs(y - (-120)) <= 20 then
+        y = ns.Suite:GetToastYOffset("ChronicleWeaver", y)
     end
+
+    toast:ClearAllPoints()
+    toast:SetPoint(point, UIParent, relPoint, x, y)
 end
 
 function ns.ResetToastPosition()
@@ -115,6 +122,11 @@ toast:SetScript("OnClick", function(self)
         self:Hide()
     end
 end)
+
+if ns.Suite then
+    ns.Suite:RegisterToastFrame("ChronicleWeaver", toast, -120, 60)
+    ns.Suite:RegisterFrame("ChronicleWeaver", "ToastBanner", toast, "TOAST")
+end
 
 local function ScheduleToastAutoHide(token)
     if C_Timer and C_Timer.After then

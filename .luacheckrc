@@ -33,6 +33,8 @@ globals = {
     "ChronicleWeaverBookBadge",
     "ChronicleWeaverGossipButton",
     "ChronicleWeaverToastFrame",
+    "ChronicleWeaverSuiteBar",
+    "ForeverSuite",
     "SLASH_CHRONICLEWEAVER1",
     "SLASH_CHRONICLEWEAVER2",
     "ChronicleWeaver_OnAddonCompartmentClick",
@@ -46,7 +48,7 @@ globals = {
 -- WoW API used by the addon (read-only)
 read_globals = {
     -- Lua / WoW extensions
-    "strtrim", "tinsert", "time", "unpack",
+    "strtrim", "tinsert", "time", "GetTime", "unpack",
 
     -- Frames & UI
     "CreateFrame", "UIParent", "GameTooltip", "GameTooltipTextLeft1",

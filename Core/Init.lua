@@ -166,6 +166,118 @@ local function OnAddonLoaded(event, loadedAddon)
         ns.RebuildLoreWeb()
     end
 
+    local function GetLoreProgressData()
+        local total = ns.LoreEntries and #ns.LoreEntries or 0
+        local discovered = 0
+        if ns.LoreEntries then
+            for i = 1, #ns.LoreEntries do
+                if ns.IsEntryUnlocked and ns.IsEntryUnlocked(ns.LoreEntries[i]) then
+                    discovered = discovered + 1
+                end
+            end
+        end
+        local booksFound, _, booksTotal = 0, 0, 0
+        if ns.GetLibraryProgressStats then
+            booksFound, _, booksTotal = ns.GetLibraryProgressStats()
+        end
+        return {
+            discovered = discovered,
+            total = total,
+            booksFound = booksFound,
+            booksTotal = booksTotal,
+        }
+    end
+
+    if ns.Suite then
+        ns.Suite:RegisterAddon("ChronicleWeaver", {
+            id = "ChronicleWeaver",
+            name = "ChronicleWeaver Lore Codex",
+            shortLabel = "Codex",
+            colorHex = "d4a85a",
+            icon = ns.MediaPath .. "logo",
+            version = "1.3.0",
+            order = 30,
+            slash = "/cw",
+            toggle = function() if ns.ToggleMainFrame then ns.ToggleMainFrame() end end,
+            open = function(arg)
+                if ns.ShowMainFrame then ns.ShowMainFrame() end
+                if arg == "LEDGER" and ns.ToggleLedgerPanel then ns.ToggleLedgerPanel("BOOKS") end
+            end,
+            isShown = function()
+                return (ChronicleWeaverMainFrame and ChronicleWeaverMainFrame:IsShown()) and true or false
+            end,
+            getSummary = function()
+                local progress = GetLoreProgressData()
+                local text
+                if progress.booksTotal > 0 then
+                    text = string.format("%d/%d Lore  |  %d/%d Books",
+                        progress.discovered, progress.total, progress.booksFound, progress.booksTotal)
+                else
+                    text = string.format("%d/%d Lore", progress.discovered, progress.total)
+                end
+                return {
+                    text = text,
+                    discovered = progress.discovered,
+                    total = progress.total,
+                    booksFound = progress.booksFound,
+                    booksTotal = progress.booksTotal,
+                }
+            end,
+        })
+
+        ns.Suite:ClaimFeature("lore.harvester", "ChronicleWeaver", 20, "ChronicleWeaver Harvester")
+        ns.Suite:ClaimFeature("tooltip.loreHints", "ChronicleWeaver", 20, "ChronicleWeaver Lore Tooltips")
+
+        ns.Suite:RegisterQuery("ChronicleWeaver", "GetLibraryBookInfo", function(itemID)
+            if ns.IsSecret and ns.IsSecret(itemID) then return nil end
+            local numericID = tonumber(itemID)
+            if not numericID then return nil end
+
+            local book = ns.LibraryBookByID and ns.LibraryBookByID[numericID]
+            local title = (book and book.title) or (ns.LibraryBookIDs and ns.LibraryBookIDs[numericID])
+            local deliveryInfo = ns.GetItemDeliveryInfo and ns.GetItemDeliveryInfo(numericID, nil, title)
+            if not book and not (deliveryInfo and deliveryInfo.isLibraryBook) then
+                return nil
+            end
+
+            local status = ns.GetLibraryBookStatus and ns.GetLibraryBookStatus(numericID) or "MISSING"
+            local deliveryText = ""
+            if deliveryInfo and deliveryInfo.primary then
+                local p = deliveryInfo.primary
+                local coordStr = p.coords and (" (" .. p.coords .. ")") or ""
+                deliveryText = string.format("Deliver to %s - %s%s", p.npc or "Librarian", p.location or "", coordStr)
+            end
+
+            return {
+                isLibraryBook = true,
+                isCompleted = (status == "TURNED_IN"),
+                status = status,
+                deliveryText = deliveryText,
+                title = title or ("Library Book #" .. numericID),
+            }
+        end)
+
+        ns.Suite:RegisterQuery("ChronicleWeaver", "IsCurrentGossipLorePlaque", function(assumeGossipEvent)
+            return ns.IsCurrentGossipLorePlaque and ns.IsCurrentGossipLorePlaque(assumeGossipEvent) or false
+        end)
+
+        ns.Suite:RegisterQuery("ChronicleWeaver", "GetLoreProgress", function()
+            return GetLoreProgressData()
+        end)
+
+        ns.Suite:On("BEFORE_AUTO_QUEST_DETAIL", function()
+            if ns.HarvestActiveQuestDetail then
+                ns.HarvestActiveQuestDetail()
+            end
+        end)
+
+        ns.Suite:On("BEFORE_AUTO_QUEST_COMPLETE", function()
+            if ns.HarvestActiveQuestComplete then
+                ns.HarvestActiveQuestComplete()
+            end
+        end)
+    end
+
     ns.SendMessage("ADDON_INITIALIZED")
 end
 

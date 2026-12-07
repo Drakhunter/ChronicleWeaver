@@ -438,6 +438,7 @@ local lastWorldMapID = nil
 
 local function UpdateWorldMapOverlay()
     if not WorldMapFrame then return end
+    if InCombatLockdown and InCombatLockdown() then return end
     if not ns.db or ns.db.showMapOverlay == false then
         if worldMapBar then worldMapBar:Hide() end
         return
@@ -504,6 +505,9 @@ local function UpdateWorldMapOverlay()
         end)
 
         worldMapBar = bar
+        if ns.Suite then
+            ns.Suite:RegisterFrame("ChronicleWeaver", "WorldMapBar", bar, "OVERLAY")
+        end
     end
 
     local mapID = WorldMapFrame.GetMapID and WorldMapFrame:GetMapID() or nil
