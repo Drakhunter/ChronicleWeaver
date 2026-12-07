@@ -186,6 +186,10 @@ function ns.ApplyTheme()
         main.themeBtn:SetText("Theme: " .. theme.name)
     end
 
+    if ns.RefreshSuiteBar then
+        ns.RefreshSuiteBar()
+    end
+
     if ns.SendMessage then
         ns.SendMessage("THEME_CHANGED", theme)
     end

@@ -199,14 +199,40 @@ ns.RegisterEvent("ITEM_TEXT_TRANSLATION", CaptureItemText)
 -- -------------------------------------------------------------------------
 -- Gossip Plaque / Inscription Harvester (for objects opening GossipFrame)
 -- -------------------------------------------------------------------------
-local function CheckGossipForPlaque()
-    if not ns.db or ns.db.trackBooks == false or not ns.db.books then return end
+local LORE_PLAQUE_KEYWORDS = {
+    "book", "tome", "scroll", "plaque", "tablet", "monument",
+    "inscription", "diary", "journal", "letter", "chronicle", "history",
+}
 
-    local rawTitle = (UnitExists("npc") and UnitName("npc"))
-        or (UnitExists("target") and UnitName("target"))
-        or (GossipFrameTitleText and GossipFrameTitleText.GetText and GossipFrameTitleText:GetText())
-    local title = ns.SafeString(rawTitle, nil)
-    if not title or title == "" then return end
+local function IsLorePlaqueTitle(title)
+    if not title or title == "" then return false end
+    local titleLower = title:lower()
+    for i = 1, #LORE_PLAQUE_KEYWORDS do
+        if titleLower:find(LORE_PLAQUE_KEYWORDS[i], 1, true) then
+            return true
+        end
+    end
+    return false
+end
+
+local function SafeUnitName(unit)
+    if not UnitExists or not UnitName then return nil end
+    local exists = UnitExists(unit)
+    if ns.IsSecret(exists) or not exists then return nil end
+    local name = ns.SafeString(UnitName(unit), nil)
+    if name == "" then return nil end
+    return name
+end
+
+local function GetCurrentGossipTitleAndText()
+    local title = SafeUnitName("npc") or SafeUnitName("target")
+    if not title and GossipFrameTitleText and GossipFrameTitleText.GetText then
+        title = ns.SafeString(GossipFrameTitleText:GetText(), nil)
+        if title == "" then title = nil end
+    end
+    if not title or title == "" then
+        return nil, nil
+    end
 
     local rawText = nil
     if C_GossipInfo and C_GossipInfo.GetText then
@@ -215,23 +241,73 @@ local function CheckGossipForPlaque()
         rawText = GetGossipText()
     end
     local text = ns.SafeString(rawText, nil)
-    if not text or text == "" or #text < 20 then return end
+    if not text or text == "" or #text < 20 then
+        return title, nil
+    end
+    return title, text
+end
 
-    local titleLower = title:lower()
-    local isLore = titleLower:find("book")
-        or titleLower:find("tome")
-        or titleLower:find("scroll")
-        or titleLower:find("plaque")
-        or titleLower:find("tablet")
-        or titleLower:find("monument")
-        or titleLower:find("inscription")
-        or titleLower:find("diary")
-        or titleLower:find("journal")
-        or titleLower:find("letter")
-        or titleLower:find("chronicle")
-        or titleLower:find("history")
+local function HasActiveOrAvailableGossipQuests()
+    if C_GossipInfo then
+        if type(C_GossipInfo.GetAvailableQuests) == "function" then
+            local ok, avail = pcall(C_GossipInfo.GetAvailableQuests)
+            if ok and type(avail) == "table" and not ns.IsSecret(avail) and #avail > 0 then
+                return true
+            end
+        end
+        if type(C_GossipInfo.GetActiveQuests) == "function" then
+            local ok, active = pcall(C_GossipInfo.GetActiveQuests)
+            if ok and type(active) == "table" and not ns.IsSecret(active) and #active > 0 then
+                return true
+            end
+        end
+    end
+    if type(_G.GetNumGossipAvailableQuests) == "function" then
+        local ok, count = pcall(_G.GetNumGossipAvailableQuests)
+        if ok and type(count) == "number" and not ns.IsSecret(count) and count > 0 then
+            return true
+        end
+    end
+    if type(_G.GetNumGossipActiveQuests) == "function" then
+        local ok, count = pcall(_G.GetNumGossipActiveQuests)
+        if ok and type(count) == "number" and not ns.IsSecret(count) and count > 0 then
+            return true
+        end
+    end
+    return false
+end
 
-    if isLore then
+local gossipSessionActive = false
+
+function ns.IsCurrentGossipLorePlaque(assumeGossipEvent)
+    local isShown = false
+    if GossipFrame and type(GossipFrame.IsShown) == "function" then
+        local okShown, rawShown = pcall(GossipFrame.IsShown, GossipFrame)
+        if okShown and not ns.IsSecret(rawShown) and rawShown then
+            isShown = true
+        end
+    end
+    if not isShown and not gossipSessionActive and assumeGossipEvent ~= true then
+        return false
+    end
+    if HasActiveOrAvailableGossipQuests() then
+        return false
+    end
+    local title, text = GetCurrentGossipTitleAndText()
+    if not title or not text then
+        return false
+    end
+    return IsLorePlaqueTitle(title)
+end
+
+local function CheckGossipForPlaque()
+    gossipSessionActive = true
+    if not ns.db or ns.db.trackBooks == false or not ns.db.books then return end
+
+    local title, text = GetCurrentGossipTitleAndText()
+    if not title or not text then return end
+
+    if IsLorePlaqueTitle(title) then
         local bookKey = "book:" .. title
         local zone, subzone, mapID, x, y = ns.GetPlayerLocationData()
         local playerKey = ns.GetPlayerKey()
@@ -273,3 +349,6 @@ local function CheckGossipForPlaque()
 end
 
 ns.RegisterEvent("GOSSIP_SHOW", CheckGossipForPlaque)
+ns.RegisterEvent("GOSSIP_CLOSED", function()
+    gossipSessionActive = false
+end)

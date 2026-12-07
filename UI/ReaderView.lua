@@ -349,17 +349,18 @@ local isRestoringScroll = false
 
 function ns.ApplyStorytellerMode()
     local isWide = (ns.db and ns.db.storytellerMode == true)
+    local bottomInset = main.contentBottomInset or 16
     if main.listPanel then
         if isWide then
             main.listPanel:Hide()
             readerPanel:ClearAllPoints()
             readerPanel:SetPoint("TOPLEFT", 16, -76)
-            readerPanel:SetPoint("BOTTOMRIGHT", -16, 16)
+            readerPanel:SetPoint("BOTTOMRIGHT", -16, bottomInset)
         else
             main.listPanel:Show()
             readerPanel:ClearAllPoints()
             readerPanel:SetPoint("TOPLEFT", main.listPanel, "TOPRIGHT", 10, 0)
-            readerPanel:SetPoint("BOTTOMRIGHT", -16, 16)
+            readerPanel:SetPoint("BOTTOMRIGHT", -16, bottomInset)
         end
     end
     wideBtn:SetText(isWide and "Split" or "Wide")

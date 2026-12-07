@@ -16,6 +16,7 @@
 # Core
 Core\Constants.lua
 Core\Utils.lua
+Core\SuiteBridge.lua
 Core\Init.lua
 
 # Data

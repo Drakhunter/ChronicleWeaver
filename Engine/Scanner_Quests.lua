@@ -160,8 +160,53 @@ local function OnQuestComplete()
     end
 end
 
-ns.RegisterEvent("QUEST_DETAIL", OnQuestDetail)
-ns.RegisterEvent("QUEST_COMPLETE", OnQuestComplete)
+local lastDetailTitle, lastDetailTime = nil, 0
+local lastCompleteTitle, lastCompleteTime = nil, 0
+
+local function GetQuestHarvestTime()
+    if GetTime then
+        local t = GetTime()
+        if type(t) == "number" and not ns.IsSecret(t) then
+            return t
+        end
+    end
+    return time()
+end
+
+function ns.HarvestActiveQuestDetail()
+    if not ns.db or ns.db.trackQuests == false then return end
+    local rawTitle = GetTitleText and GetTitleText()
+    local title = ns.SafeString(rawTitle, nil)
+    if not title or title == "" then return end
+
+    local now = GetQuestHarvestTime()
+    if lastDetailTitle == title and (now - lastDetailTime) < 2 then
+        return
+    end
+    lastDetailTitle = title
+    lastDetailTime = now
+
+    OnQuestDetail()
+end
+
+function ns.HarvestActiveQuestComplete()
+    if not ns.db or ns.db.trackQuests == false then return end
+    local rawTitle = GetTitleText and GetTitleText()
+    local title = ns.SafeString(rawTitle, nil)
+    if not title or title == "" then return end
+
+    local now = GetQuestHarvestTime()
+    if lastCompleteTitle == title and (now - lastCompleteTime) < 2 then
+        return
+    end
+    lastCompleteTitle = title
+    lastCompleteTime = now
+
+    OnQuestComplete()
+end
+
+ns.RegisterEvent("QUEST_DETAIL", ns.HarvestActiveQuestDetail)
+ns.RegisterEvent("QUEST_COMPLETE", ns.HarvestActiveQuestComplete)
 
 -- -------------------------------------------------------------------------
 -- 2. Auto-Heal Duplicate Quest Descriptions & Active Quest Log Scanner

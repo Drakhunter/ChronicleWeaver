@@ -415,12 +415,13 @@ local readerPanel = CreateFrame("Frame", nil, main, "BackdropTemplate")
 readerPanel:SetPoint("TOPLEFT", listPanel, "TOPRIGHT", 10, 0)
 readerPanel:SetPoint("BOTTOMRIGHT", -16, 16)
 main.readerPanel = readerPanel
+main.contentBottomInset = 16
 
 -- -------------------------------------------------------------------------
 -- General Options Overlay Panel
 -- -------------------------------------------------------------------------
 local optionsPanel = CreateFrame("Frame", nil, main, "BackdropTemplate")
-optionsPanel:SetSize(580, 460)
+optionsPanel:SetSize(580, 488)
 optionsPanel:SetPoint("CENTER", main, "CENTER", 0, 0)
 optionsPanel:SetFrameLevel(main:GetFrameLevel() + 30)
 optionsPanel:EnableMouse(true)
@@ -643,6 +644,19 @@ for idx, optDef in ipairs(RIGHT_OPTIONS) do
     CreateOptionCheckbox(optionsPanel, optDef, 300, -88 - (idx - 1) * 30)
 end
 
+local suiteOptDivider = optionsPanel:CreateTexture(nil, "BORDER")
+suiteOptDivider:SetPoint("TOPLEFT", 18, -328)
+suiteOptDivider:SetPoint("TOPRIGHT", -18, -328)
+suiteOptDivider:SetHeight(1)
+suiteOptDivider:SetColorTexture(0.70, 0.55, 0.20, 0.30)
+
+local suiteOptStatus = optionsPanel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+suiteOptStatus:SetPoint("TOPLEFT", 22, -335)
+suiteOptStatus:SetPoint("TOPRIGHT", -22, -335)
+suiteOptStatus:SetJustifyH("LEFT")
+suiteOptStatus:SetWordWrap(true)
+suiteOptStatus:SetTextColor(0.85, 0.80, 0.70)
+
 -- Middle Quick-Mode Row (Era Filter, Soundscape, Open Ledger)
 local eraCycleBtn = CreateJournalUtilityButton(optionsPanel, 166, 22, "Era Filter: All")
 eraCycleBtn:SetPoint("BOTTOMLEFT", 20, 74)
@@ -776,6 +790,28 @@ function ns.RefreshOptionsPanel()
         sLabel = "Sound: Muted"
     end
     soundCycleBtn:SetText(sLabel)
+
+    if ns.Suite then
+        local siblings = ns.Suite:GetAddons("ChronicleWeaver")
+        local sibNames = {}
+        for i = 1, #siblings do
+            sibNames[#sibNames + 1] = siblings[i].shortLabel or siblings[i].id
+        end
+        local sibStr = (#sibNames > 0) and table.concat(sibNames, ", ") or "Standalone"
+        local host = ns.Suite:GetUIHost()
+        local hostStr = host and ("  |  Host: |cffffd100" .. (host.name or "RlyehUI") .. "|r") or ""
+        local harvOwner = ns.Suite:GetFeatureOwner("lore.harvester")
+        local tipOwner = ns.Suite:GetFeatureOwner("tooltip.loreHints")
+        local claimStr = (harvOwner == "ChronicleWeaver" and tipOwner == "ChronicleWeaver")
+            and "  |  Owns: Harvester & Tooltips"
+            or string.format("  |  Harvester: %s, Tooltips: %s", harvOwner or "None", tipOwner or "None")
+        local tpList = ns.Suite:GetDetectedThirdPartyList()
+        local tpStr = (#tpList > 0) and string.format("  |  3P: %d", #tpList) or ""
+        suiteOptStatus:SetText(string.format("|cffd4a85aForever Suite v%d:|r %s%s%s%s",
+            ns.Suite.version or 1, sibStr, hostStr, claimStr, tpStr))
+    else
+        suiteOptStatus:SetText("|cffd4a85aForever Suite:|r Standalone mode")
+    end
 end
 
 -- -------------------------------------------------------------------------
@@ -1061,6 +1097,9 @@ end
 
 function ns.ToggleLedgerPanel(mode)
     if not ledgerPanel then return end
+    if mode == "BOOKS" then
+        mode = "LEDGER"
+    end
     if optionsPanel and optionsPanel:IsShown() then
         optionsPanel:Hide()
     end
@@ -1090,6 +1129,191 @@ function ns.ToggleOptionsPanel(forceShow)
 end
 
 -- -------------------------------------------------------------------------
+-- Forever Suite Bottom Integration Bar (Dynamic, Standalone-Safe)
+-- -------------------------------------------------------------------------
+local suiteBar = CreateFrame("Frame", "ChronicleWeaverSuiteBar", main, "BackdropTemplate")
+suiteBar:SetHeight(24)
+suiteBar:SetPoint("BOTTOMLEFT", 16, 10)
+suiteBar:SetPoint("BOTTOMRIGHT", -26, 10)
+suiteBar:SetBackdrop({
+    bgFile = "Interface\\Buttons\\WHITE8X8",
+    edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+    edgeSize = 10,
+    insets = { left = 2, right = 2, top = 2, bottom = 2 },
+})
+suiteBar:SetBackdropColor(0.06, 0.05, 0.05, 0.95)
+suiteBar:SetBackdropBorderColor(0.40, 0.35, 0.25, 0.85)
+suiteBar:Hide()
+main.suiteBar = suiteBar
+
+resizeGrip:SetFrameLevel(suiteBar:GetFrameLevel() + 5)
+
+local suitePrefix = suiteBar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+suitePrefix:SetPoint("LEFT", 8, 0)
+suitePrefix:SetText("|cffd4a85aSuite:|r")
+
+local suiteStatusLabel = suiteBar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+suiteStatusLabel:SetPoint("RIGHT", -10, 0)
+suiteStatusLabel:SetJustifyH("RIGHT")
+suiteStatusLabel:SetWordWrap(false)
+suiteStatusLabel:SetTextColor(0.75, 0.72, 0.65)
+
+local suiteButtons = {}
+
+local function EnsureSuiteButton(index)
+    if suiteButtons[index] then
+        return suiteButtons[index]
+    end
+    local btn = CreateJournalUtilityButton(suiteBar, 76, 18, "")
+    btn:HookScript("OnEnter", function(self)
+        local rec = self.addonRec
+        if not rec then return end
+        GameTooltip:SetOwner(self, "ANCHOR_TOP")
+        local ver = (rec.version and rec.version ~= "") and (" v" .. rec.version) or ""
+        GameTooltip:SetText((rec.name or rec.id) .. ver, 1, 0.82, 0.45)
+        if type(rec.getSummary) == "function" then
+            local ok, summary = pcall(rec.getSummary)
+            if ok and type(summary) == "string" and summary ~= "" then
+                GameTooltip:AddLine(summary, 0.90, 0.90, 0.90, true)
+            elseif ok and type(summary) == "table" and type(summary.text) == "string" and summary.text ~= "" then
+                GameTooltip:AddLine(summary.text, 0.90, 0.90, 0.90, true)
+            end
+        end
+        if rec.slash and rec.slash ~= "" then
+            GameTooltip:AddLine("Command: " .. rec.slash, 0.65, 0.78, 0.95)
+        end
+        GameTooltip:AddLine("Click to toggle " .. (rec.shortLabel or rec.id) .. ".", 0.55, 0.90, 0.60)
+        GameTooltip:Show()
+    end)
+    btn:HookScript("OnLeave", function()
+        GameTooltip:Hide()
+    end)
+    btn:SetScript("OnClick", function(self)
+        if ns.Suite and self.addonId then
+            ns.Suite:ToggleAddon(self.addonId)
+        end
+    end)
+    suiteButtons[index] = btn
+    return btn
+end
+
+local function ApplyContentBottomInset(bottomInset)
+    if main.contentBottomInset == bottomInset then return end
+    main.contentBottomInset = bottomInset
+    listPanel:ClearAllPoints()
+    listPanel:SetPoint("TOPLEFT", 16, -76)
+    listPanel:SetPoint("BOTTOMLEFT", 16, bottomInset)
+    if ns.ApplyStorytellerMode then
+        ns.ApplyStorytellerMode()
+    else
+        readerPanel:ClearAllPoints()
+        readerPanel:SetPoint("TOPLEFT", listPanel, "TOPRIGHT", 10, 0)
+        readerPanel:SetPoint("BOTTOMRIGHT", -16, bottomInset)
+    end
+    if main:IsShown() and ns.RefreshSidebarRows then
+        ns.RefreshSidebarRows()
+    end
+end
+
+function ns.RefreshSuiteBar()
+    local siblings = ns.Suite and ns.Suite:GetAddons("ChronicleWeaver") or {}
+    if #siblings == 0 then
+        for i = 1, #suiteButtons do
+            suiteButtons[i].addonId = nil
+            suiteButtons[i].addonRec = nil
+            suiteButtons[i]:Hide()
+        end
+        suiteBar:Hide()
+        ApplyContentBottomInset(16)
+        return
+    end
+
+    local prevBtn = nil
+    for i = 1, #siblings do
+        local rec = siblings[i]
+        local btn = EnsureSuiteButton(i)
+        btn.addonId = rec.id
+        btn.addonRec = rec
+
+        local rawLabel = rec.shortLabel or rec.name or rec.id
+        local colorHex = (type(rec.colorHex) == "string" and rec.colorHex:match("^%x%x%x%x%x%x$")) and rec.colorHex or nil
+        btn:SetText(colorHex and ("|cff" .. colorHex .. rawLabel .. "|r") or rawLabel)
+        local btnW = math.max(60, math.min(130, math.floor((btn.text:GetStringWidth() or 48) + 18)))
+        btn:SetWidth(btnW)
+        btn:ClearAllPoints()
+        if not prevBtn then
+            btn:SetPoint("LEFT", suitePrefix, "RIGHT", 8, 0)
+        else
+            btn:SetPoint("LEFT", prevBtn, "RIGHT", 5, 0)
+        end
+        btn:Show()
+        prevBtn = btn
+    end
+    for i = #siblings + 1, #suiteButtons do
+        suiteButtons[i].addonId = nil
+        suiteButtons[i].addonRec = nil
+        suiteButtons[i]:Hide()
+    end
+
+    suiteStatusLabel:ClearAllPoints()
+    if prevBtn then
+        suiteStatusLabel:SetPoint("LEFT", prevBtn, "RIGHT", 10, 0)
+    else
+        suiteStatusLabel:SetPoint("LEFT", suitePrefix, "RIGHT", 10, 0)
+    end
+    suiteStatusLabel:SetPoint("RIGHT", -10, 0)
+
+    local host = ns.Suite:GetUIHost()
+    local tpList = ns.Suite:GetDetectedThirdPartyList()
+    local parts = {
+        string.format("|cff4cd964Linked:|r %d Sibling%s", #siblings, (#siblings == 1) and "" or "s"),
+    }
+    if host then
+        parts[#parts + 1] = "Host: |cffffd100" .. (host.name or "RlyehUI") .. "|r"
+    end
+    if #tpList > 0 then
+        parts[#parts + 1] = string.format("3rd-Party: %d", #tpList)
+    end
+    suiteStatusLabel:SetText(table.concat(parts, "  |  "))
+
+    suiteBar:Show()
+    ApplyContentBottomInset(38)
+end
+
+if ns.Suite then
+    ns.Suite:RegisterFrame("ChronicleWeaver", "MainFrame", main, "WINDOW")
+    ns.Suite:On("ADDON_REGISTERED", function()
+        if ns.RefreshSuiteBar then
+            ns.RefreshSuiteBar()
+        end
+        if optionsPanel and optionsPanel:IsShown() and ns.RefreshOptionsPanel then
+            ns.RefreshOptionsPanel()
+        end
+    end)
+    ns.Suite:On("UI_HOST_REGISTERED", function()
+        if ns.RefreshSuiteBar then
+            ns.RefreshSuiteBar()
+        end
+        if optionsPanel and optionsPanel:IsShown() and ns.RefreshOptionsPanel then
+            ns.RefreshOptionsPanel()
+        end
+    end)
+    ns.Suite:On("CLAIM_CHANGED", function()
+        if optionsPanel and optionsPanel:IsShown() and ns.RefreshOptionsPanel then
+            ns.RefreshOptionsPanel()
+        end
+    end)
+end
+
+if ns.RegisterMessage then
+    ns.RegisterMessage("ADDON_INITIALIZED", function()
+        if ns.RefreshSuiteBar then
+            ns.RefreshSuiteBar()
+        end
+    end)
+end
+
+-- -------------------------------------------------------------------------
 -- Window State Handlers
 -- -------------------------------------------------------------------------
 function ns.RestoreWindowPosition()
@@ -1112,17 +1336,18 @@ function ns.ToggleMainFrame()
         main:Hide()
     else
         ns.RestoreWindowPosition()
-        if ns.ApplyTheme then ns.ApplyTheme() end
         main:Show()
-        if ns.RefreshUI then ns.RefreshUI() end
     end
 end
 
 function ns.ShowMainFrame()
     ns.RestoreWindowPosition()
-    if ns.ApplyTheme then ns.ApplyTheme() end
-    main:Show()
-    if ns.RefreshUI then ns.RefreshUI() end
+    if not main:IsShown() then
+        main:Show()
+    else
+        if ns.ApplyTheme then ns.ApplyTheme() end
+        if ns.RefreshUI then ns.RefreshUI() end
+    end
 end
 
 main:SetScript("OnShow", function()
