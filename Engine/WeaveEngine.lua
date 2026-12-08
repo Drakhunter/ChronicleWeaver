@@ -337,9 +337,9 @@ function ns.RebuildLoreWeb(sync)
             for _, ch in ipairs(dossier.chapters) do
                 if type(ch.clues) == "table" then
                     for _, cKey in ipairs(ch.clues) do
-                        if not cluesMap[cKey] and (not ns.LoreByKey or ns.LoreByKey[cKey]) then
+                        if not cluesMap[cKey] and (not loreByKey or loreByKey[cKey]) then
                             cluesMap[cKey] = true
-                            table.insert(ns.DossierClues[dKey], cKey)
+                            clues[#clues + 1] = cKey
                         end
                     end
                 end
