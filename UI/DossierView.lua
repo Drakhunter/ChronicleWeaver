@@ -7,6 +7,8 @@
 local _, ns = ...
 
 local clueButtons = {}
+local chapterBoxes = {}
+local ROMAN_NUMERALS = { "I", "II", "III", "IV", "V", "VI", "VII", "VIII" }
 
 -- -------------------------------------------------------------------------
 -- Factory: Evidence Card Button (with Mouse-Wheel Forwarding)
@@ -249,6 +251,96 @@ local function EnsureSynthesisBox(parentFrame)
 end
 
 -- -------------------------------------------------------------------------
+-- Factory: Ensure Collectible Chapter Card
+-- -------------------------------------------------------------------------
+local function EnsureChapterBox(parentFrame, index)
+    if chapterBoxes[index] then
+        chapterBoxes[index]:SetParent(parentFrame)
+        return chapterBoxes[index]
+    end
+
+    local box = CreateFrame("Frame", nil, parentFrame, "BackdropTemplate")
+    box:SetBackdrop({
+        bgFile = "Interface\\Buttons\\WHITE8X8",
+        edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+        edgeSize = 10,
+        insets = { left = 2, right = 2, top = 2, bottom = 2 },
+    })
+    box:EnableMouseWheel(true)
+    box:SetScript("OnMouseWheel", function(_, delta)
+        if ns.ScrollStoryByDelta then ns.ScrollStoryByDelta(delta) end
+    end)
+
+    local accent = box:CreateTexture(nil, "OVERLAY")
+    accent:SetPoint("TOPLEFT", 2, -2)
+    accent:SetPoint("BOTTOMLEFT", 2, 2)
+    accent:SetWidth(3)
+    box.accent = accent
+
+    local header = box:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    header:SetPoint("TOPLEFT", 12, -10)
+    header:SetPoint("TOPRIGHT", -10, -10)
+    header:SetJustifyH("LEFT")
+    header:SetWordWrap(true)
+    box.header = header
+
+    local body = box:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+    body:SetPoint("TOPLEFT", header, "BOTTOMLEFT", 0, -6)
+    body:SetPoint("RIGHT", box, "RIGHT", -12, 0)
+    body:SetJustifyH("LEFT")
+    body:SetSpacing(3)
+    box.body = body
+
+    local piecesLine = box:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    piecesLine:SetPoint("TOPLEFT", body, "BOTTOMLEFT", 0, -8)
+    piecesLine:SetPoint("RIGHT", box, "RIGHT", -12, 0)
+    piecesLine:SetJustifyH("LEFT")
+    piecesLine:SetSpacing(2)
+    box.piecesLine = piecesLine
+
+    if ns.AttachHyperlinkHandlers then
+        ns.AttachHyperlinkHandlers(box)
+    end
+
+    chapterBoxes[index] = box
+    return box
+end
+
+local function FormatChapterPiecesLine(st, isDark, isSpoilerFree)
+    if not st or not st.pieces or #st.pieces == 0 then
+        return ""
+    end
+    local tokens = {}
+    for _, pKey in ipairs(st.pieces) do
+        local pEntry = ns.LoreByKey and ns.LoreByKey[pKey]
+        local unlocked = pEntry and ns.IsEntryUnlocked and ns.IsEntryUnlocked(pEntry)
+        if isSpoilerFree and not unlocked then
+            local catStr = (pEntry and pEntry.category) or "Clue"
+            local zoneStr = (pEntry and pEntry.zone) or "Azeroth"
+            local cCol = isDark and "|cff7d7872" or "|cff6e5c48"
+            table.insert(tokens, string.format("%s[ ] Unfound %s (%s)|r", cCol, catStr, zoneStr))
+        else
+            local rawLabel = (pEntry and type(pEntry.triggerValue) == "string" and pEntry.triggerValue ~= "" and pEntry.triggerValue)
+                or (pEntry and pEntry.title)
+                or pKey
+            if #rawLabel > 34 then
+                rawLabel = rawLabel:sub(1, 31) .. "..."
+            end
+            local catTag = (pEntry and pEntry.category and pEntry.category:sub(1, 1)) or "L"
+            if unlocked then
+                local col = isDark and "|cff4cd964" or "|cff1b6e2b"
+                table.insert(tokens, string.format("%s|Hcw:%s|h[+ %s: %s]|h|r", col, pKey, catTag, rawLabel))
+            else
+                local col = isDark and "|cffd4a85a" or "|cff6e4418"
+                table.insert(tokens, string.format("%s|Hcw:%s|h[o %s: %s]|h|r", col, pKey, catTag, rawLabel))
+            end
+        end
+    end
+    local prefix = isDark and "|cffb89a64Puzzle Pieces:|r " or "|cff6b3010Puzzle Pieces:|r "
+    return prefix .. table.concat(tokens, "  ")
+end
+
+-- -------------------------------------------------------------------------
 -- Render Dossier Evidence Board Content (Responsive Fluid Grid in ScrollChild)
 -- -------------------------------------------------------------------------
 function ns.RenderDossierView(parentFrame, dossierEntry, entryStoryFS)
@@ -258,8 +350,13 @@ function ns.RenderDossierView(parentFrame, dossierEntry, entryStoryFS)
     local isSpoilerFree = (ns.db and ns.db.spoilerFree == true)
     local availWidth = math.max(450, (parentFrame:GetWidth() or 500) - 16)
 
-    -- Query matched clues from WeaveEngine
+    -- Query matched clues & multi-chapter puzzle breakdown from WeaveEngine
     local allClues = (ns.GetDossierClues and ns.GetDossierClues(dossierEntry.key)) or {}
+    local chapterStates, unlockedChaptersCount, totalChaptersCount, clueToChapterIdx = {}, 0, 0, {}
+    if ns.GetDossierChapterBreakdown then
+        chapterStates, unlockedChaptersCount, totalChaptersCount, clueToChapterIdx =
+            ns.GetDossierChapterBreakdown(dossierEntry)
+    end
 
     -- Auto-discover Dossier if at least 1 clue has been discovered
     if ns.db and ns.db.discovered and not ns.db.discovered[dossierEntry.key] then
@@ -292,20 +389,27 @@ function ns.RenderDossierView(parentFrame, dossierEntry, entryStoryFS)
     local caseId = dossierEntry.caseId or "ARCH-00"
     local classification = dossierEntry.classification or "Historical Investigation"
     local archivist = dossierEntry.archivist or "Grand Archivist Council"
+    local progressStr
+    if totalChaptersCount > 0 then
+        progressStr = string.format("%d / %d Chapters  |  %d / %d Pieces (%d%%)",
+            unlockedChaptersCount, totalChaptersCount, unlockedCluesCount, totalCluesCount, pct)
+    else
+        progressStr = string.format("%d / %d Clues (%d%%)", unlockedCluesCount, totalCluesCount, pct)
+    end
 
     if isDark then
         caseBox:SetBackdropColor(0.10, 0.09, 0.08, 0.95)
         caseBox:SetBackdropBorderColor(0.65, 0.52, 0.25, 0.90)
-        caseBox.caseMeta:SetText(string.format("|cffffd100[%s]|r  |cffd4a85a%s|r  |cff888888•  Filed by: %s|r", caseId, classification, archivist))
-        caseBox.progressLabel:SetText(string.format("|cffd4a85aInvestigation Progress:|r %d / %d Clues (%d%%)", unlockedCluesCount, totalCluesCount, pct))
+        caseBox.caseMeta:SetText(string.format("|cffffd100[%s]|r  |cffd4a85a%s|r  |cff888888|  Filed by: %s|r", caseId, classification, archivist))
+        caseBox.progressLabel:SetText("|cffd4a85aSaga Progress:|r " .. progressStr)
     else
         caseBox:SetBackdropColor(0.84, 0.77, 0.63, 0.95)
         caseBox:SetBackdropBorderColor(0.58, 0.44, 0.24, 0.95)
-        caseBox.caseMeta:SetText(string.format("|cff7a1c14[%s]|r  |cff3d220a%s|r  |cff5c4938•  Filed by: %s|r", caseId, classification, archivist))
-        caseBox.progressLabel:SetText(string.format("|cff7a1c14Investigation Progress:|r |cff2b1808%d / %d Clues (%d%%)|r", unlockedCluesCount, totalCluesCount, pct))
+        caseBox.caseMeta:SetText(string.format("|cff7a1c14[%s]|r  |cff3d220a%s|r  |cff5c4938|  Filed by: %s|r", caseId, classification, archivist))
+        caseBox.progressLabel:SetText("|cff7a1c14Saga Progress:|r |cff2b1808" .. progressStr .. "|r")
     end
 
-    local barTotalW = math.max(80, availWidth - (caseBox.progressLabel:GetStringWidth() or 210) - 34)
+    local barTotalW = math.max(70, availWidth - (caseBox.progressLabel:GetStringWidth() or 250) - 34)
     local fillRatio = (totalCluesCount > 0) and (unlockedCluesCount / totalCluesCount) or 1
     if fillRatio <= 0 then
         caseBox.barFill:Hide()
@@ -320,7 +424,7 @@ function ns.RenderDossierView(parentFrame, dossierEntry, entryStoryFS)
     end
     caseBox:Show()
 
-    -- 2. Historical Briefing Story (with WeaveEngine entity highlighting)
+    -- 2. Historical Prologue / Briefing Story (with WeaveEngine entity highlighting)
     entryStoryFS:ClearAllPoints()
     entryStoryFS:SetPoint("TOPLEFT", caseBox, "BOTTOMLEFT", 0, -12)
     entryStoryFS:SetPoint("TOPRIGHT", parentFrame, "TOPRIGHT", -4, 0)
@@ -338,25 +442,137 @@ function ns.RenderDossierView(parentFrame, dossierEntry, entryStoryFS)
     entryStoryFS:SetText(storyText)
     local storyHeight = entryStoryFS:GetStringHeight() or 60
 
-    local currentOffsetY = 48 + 12 + storyHeight + 14
+    local currentOffsetY = 48 + 12 + storyHeight
+    local lastAnchorFrame = entryStoryFS
 
-    -- 3. Archivist's Synthesis & Field Directives Card
+    -- 2B. Collectible Multi-Chapter Saga Cards
+    for i = 1, #chapterBoxes do
+        chapterBoxes[i]:Hide()
+    end
+
+    if totalChaptersCount > 0 then
+        for i, st in ipairs(chapterStates) do
+            local chBox = EnsureChapterBox(parentFrame, i)
+            chBox:ClearAllPoints()
+            chBox:SetPoint("TOPLEFT", lastAnchorFrame, "BOTTOMLEFT", 0, (i == 1) and -12 or -10)
+            chBox:SetWidth(availWidth)
+
+            local ch = st.chapter or {}
+            local chTitle = ch.title or ("Chapter " .. tostring(i))
+            local statusText
+            if st.isComplete then
+                statusText = string.format("[Chapter Complete -- %d / %d Puzzle Pieces]", st.unlockedCount, st.totalCount)
+            elseif st.isUnlocked then
+                statusText = string.format("[Story Unlocked -- %d / %d Puzzle Pieces]", st.unlockedCount, st.totalCount)
+            elseif isSpoilerFree then
+                statusText = string.format("[Chapter Sealed -- 0 / %d Puzzle Pieces]", st.totalCount)
+            else
+                statusText = string.format("[Spoiler Preview -- 0 / %d Puzzle Pieces]", st.totalCount)
+            end
+
+            if isDark then
+                chBox:SetBackdropColor(0.09, 0.08, 0.09, 0.94)
+                if st.isComplete then
+                    chBox:SetBackdropBorderColor(0.30, 0.72, 0.36, 0.90)
+                    chBox.accent:SetColorTexture(0.30, 0.78, 0.38, 1.0)
+                    chBox.header:SetText(string.format("|cffffd100%s|r  |cff4cd964%s|r", chTitle, statusText))
+                elseif st.isUnlocked or not isSpoilerFree then
+                    chBox:SetBackdropBorderColor(0.75, 0.58, 0.25, 0.90)
+                    chBox.accent:SetColorTexture(0.88, 0.72, 0.32, 1.0)
+                    chBox.header:SetText(string.format("|cffffd100%s|r  |cffd4a85a%s|r", chTitle, statusText))
+                else
+                    chBox:SetBackdropBorderColor(0.45, 0.24, 0.18, 0.75)
+                    chBox.accent:SetColorTexture(0.55, 0.22, 0.16, 0.95)
+                    chBox.header:SetText(string.format("|cff9d9080%s|r  |cffaa6655%s|r", chTitle, statusText))
+                end
+                chBox.body:SetTextColor(0.91, 0.87, 0.79)
+                chBox.body:SetShadowColor(0, 0, 0, 1)
+                chBox.body:SetShadowOffset(1, -1)
+            else
+                chBox:SetBackdropColor(0.87, 0.81, 0.68, 0.96)
+                if st.isComplete then
+                    chBox:SetBackdropBorderColor(0.20, 0.55, 0.26, 0.95)
+                    chBox.accent:SetColorTexture(0.20, 0.60, 0.28, 1.0)
+                    chBox.header:SetText(string.format("|cff2b1808%s|r  |cff1b6e2b%s|r", chTitle, statusText))
+                elseif st.isUnlocked or not isSpoilerFree then
+                    chBox:SetBackdropBorderColor(0.60, 0.44, 0.22, 0.95)
+                    chBox.accent:SetColorTexture(0.78, 0.56, 0.20, 1.0)
+                    chBox.header:SetText(string.format("|cff2b1808%s|r  |cff7a1c14%s|r", chTitle, statusText))
+                else
+                    chBox:SetBackdropBorderColor(0.48, 0.30, 0.22, 0.80)
+                    chBox.accent:SetColorTexture(0.55, 0.22, 0.16, 0.90)
+                    chBox.header:SetText(string.format("|cff5c4938%s|r  |cff7a2820%s|r", chTitle, statusText))
+                end
+                chBox.body:SetTextColor(0.16, 0.10, 0.05)
+                chBox.body:SetShadowColor(0, 0, 0, 0)
+                chBox.body:SetShadowOffset(0, 0)
+            end
+
+            if st.isUnlocked or not isSpoilerFree then
+                local chText = ch.text or ""
+                if ns.WeaveTextConnections then
+                    chText = select(1, ns.WeaveTextConnections(chText))
+                end
+                if not isDark and ns.HighlightForParchment then
+                    chText = ns.HighlightForParchment(chText)
+                end
+                if ns.InjectHyperlinks then
+                    chText = ns.InjectHyperlinks(chText)
+                end
+                chBox.body:SetText(chText)
+            else
+                local hintText = (ch.hint and ch.hint ~= "")
+                    and ("Where to Collect Puzzle Pieces: " .. ch.hint)
+                    or "Explore the associated zones, quests, and chronicles to unlock this chapter."
+                chBox.body:SetText("This chapter of the chronicle remains sealed. Collect at least one matching quest, book, zone, NPC, or relic puzzle piece below (or switch Spoilers: Shown) to assemble this part of the story.\n\n" .. hintText)
+            end
+
+            local piecesText = FormatChapterPiecesLine(st, isDark, isSpoilerFree)
+            if piecesText ~= "" then
+                chBox.piecesLine:SetText(piecesText)
+                chBox.piecesLine:Show()
+            else
+                chBox.piecesLine:SetText("")
+                chBox.piecesLine:Hide()
+            end
+
+            local hdrH = math.max(16, chBox.header:GetStringHeight() or 16)
+            local bodyH = math.max(18, chBox.body:GetStringHeight() or 24)
+            local pcsH = (piecesText ~= "") and (math.max(16, chBox.piecesLine:GetStringHeight() or 16) + 8) or 0
+            local chHeight = 10 + hdrH + 6 + bodyH + pcsH + 12
+            chBox:SetHeight(chHeight)
+            chBox:Show()
+
+            currentOffsetY = currentOffsetY + ((i == 1) and 12 or 10) + chHeight
+            lastAnchorFrame = chBox
+        end
+    end
+
+    -- 3. Concluding Saga Synthesis & Field Directives Card
     local synBox = EnsureSynthesisBox(parentFrame)
     if dossierEntry.synthesis or dossierEntry.leads then
         synBox:ClearAllPoints()
-        synBox:SetPoint("TOPLEFT", entryStoryFS, "BOTTOMLEFT", 0, -14)
+        synBox:SetPoint("TOPLEFT", lastAnchorFrame, "BOTTOMLEFT", 0, -14)
         synBox:SetWidth(availWidth)
 
-        local reqClues = math.min(2, totalCluesCount)
-        local isSynthesisUnlocked = (not isSpoilerFree) or (unlockedCluesCount >= reqClues)
+        local isSynthesisUnlocked
+        local sealedHeaderText
+        if totalChaptersCount > 0 then
+            isSynthesisUnlocked = (not isSpoilerFree) or (unlockedChaptersCount >= totalChaptersCount)
+            sealedHeaderText = string.format("[Concluding Saga Synthesis -- Sealed (%d / %d Chapters Unlocked)]", unlockedChaptersCount, totalChaptersCount)
+        else
+            local reqClues = math.min(2, totalCluesCount)
+            isSynthesisUnlocked = (not isSpoilerFree) or (unlockedCluesCount >= reqClues)
+            sealedHeaderText = string.format("[Concluding Saga Synthesis -- Sealed (%d / %d Clues Required)]", unlockedCluesCount, reqClues)
+        end
 
         if isDark then
             synBox:SetBackdropColor(0.11, 0.09, 0.12, 0.95)
             synBox:SetBackdropBorderColor(0.75, 0.58, 0.25, 0.95)
             synBox.accent:SetColorTexture(0.92, 0.75, 0.32, 1.0)
             synBox.header:SetText(isSynthesisUnlocked
-                and "|cffffd100[Archivist's Synthesis & Field Deduction — Unsealed]|r"
-                or string.format("|cffd4a85a[Archivist's Synthesis — Sealed (%d / %d Clues Required)]|r", unlockedCluesCount, reqClues))
+                and "|cffffd100[Complete Saga Synthesis -- All Chapters Assembled]|r"
+                or ("|cffd4a85a" .. sealedHeaderText .. "|r"))
             synBox.body:SetTextColor(0.92, 0.88, 0.80)
             synBox.body:SetShadowColor(0, 0, 0, 1)
             synBox.body:SetShadowOffset(1, -1)
@@ -366,8 +582,8 @@ function ns.RenderDossierView(parentFrame, dossierEntry, entryStoryFS)
             synBox:SetBackdropBorderColor(0.60, 0.42, 0.20, 1.0)
             synBox.accent:SetColorTexture(0.55, 0.16, 0.10, 1.0)
             synBox.header:SetText(isSynthesisUnlocked
-                and "|cff7a1c14[Archivist's Synthesis & Field Deduction — Unsealed]|r"
-                or string.format("|cff7a1c14[Archivist's Synthesis — Sealed (%d / %d Clues Required)]|r", unlockedCluesCount, reqClues))
+                and "|cff7a1c14[Complete Saga Synthesis -- All Chapters Assembled]|r"
+                or ("|cff7a1c14" .. sealedHeaderText .. "|r"))
             synBox.body:SetTextColor(0.16, 0.10, 0.05)
             synBox.body:SetShadowColor(0, 0, 0, 0)
             synBox.body:SetShadowOffset(0, 0)
@@ -387,7 +603,11 @@ function ns.RenderDossierView(parentFrame, dossierEntry, entryStoryFS)
             end
             synBox.body:SetText(synText)
         else
-            synBox.body:SetText("The overarching deduction connecting these events remains sealed under Spoiler-Safe protection. Uncover at least " .. reqClues .. " field clues in Azeroth (or toggle Spoilers: Shown) to synthesize the hidden truth.")
+            if totalChaptersCount > 0 then
+                synBox.body:SetText(string.format("The overarching conclusion of this chronicle remains sealed until at least one puzzle piece is uncovered in all %d chapters (%d / %d currently unlocked, or toggle Spoilers: Shown).", totalChaptersCount, unlockedChaptersCount, totalChaptersCount))
+            else
+                synBox.body:SetText("The overarching deduction connecting these events remains sealed under Spoiler-Safe protection. Uncover matching field clues in Azeroth (or toggle Spoilers: Shown) to synthesize the hidden truth.")
+            end
         end
 
         if dossierEntry.leads and dossierEntry.leads ~= "" then
@@ -405,7 +625,7 @@ function ns.RenderDossierView(parentFrame, dossierEntry, entryStoryFS)
         synBox:SetHeight(synHeight)
         synBox:Show()
 
-        currentOffsetY = currentOffsetY + synHeight + 16
+        currentOffsetY = currentOffsetY + 14 + synHeight
     else
         synBox:Hide()
     end
@@ -420,11 +640,13 @@ function ns.RenderDossierView(parentFrame, dossierEntry, entryStoryFS)
     cluesHeader:ClearAllPoints()
     if synBox:IsShown() then
         cluesHeader:SetPoint("TOPLEFT", synBox, "BOTTOMLEFT", 0, -16)
+        currentOffsetY = currentOffsetY + 16
     else
-        cluesHeader:SetPoint("TOPLEFT", entryStoryFS, "BOTTOMLEFT", 0, -18)
+        cluesHeader:SetPoint("TOPLEFT", lastAnchorFrame, "BOTTOMLEFT", 0, -18)
+        currentOffsetY = currentOffsetY + 18
     end
     cluesHeader:SetPoint("RIGHT", parentFrame, "RIGHT", -10, 0)
-    cluesHeader:SetText(string.format("Uncovered Evidence & Clues (%d / %d Found)", unlockedCluesCount, totalCluesCount))
+    cluesHeader:SetText(string.format("Collected Puzzle Pieces & Field Evidence (%d / %d Found)", unlockedCluesCount, totalCluesCount))
 
     if isDark then
         cluesHeader:SetTextColor(0.95, 0.80, 0.45)
@@ -514,6 +736,8 @@ function ns.RenderDossierView(parentFrame, dossierEntry, entryStoryFS)
         btn.isRedacted = isRedacted
         local zoneName = (clueEntry and (clueEntry.zone or clueEntry.era or "Azeroth")) or "Azeroth"
         btn.clueZone = zoneName
+        local chIdx = clueToChapterIdx and clueToChapterIdx[clueKey]
+        local chPrefix = chIdx and ("Ch. " .. (ROMAN_NUMERALS[chIdx] or tostring(chIdx)) .. " | ") or ""
 
         if isRedacted then
             -- REDACTED MYSTERY CARD
@@ -523,7 +747,7 @@ function ns.RenderDossierView(parentFrame, dossierEntry, entryStoryFS)
 
             btn.title:SetText("Undiscovered Field Clue")
             local catStr = (clueEntry and clueEntry.category) or "Lore"
-            btn.meta:SetText(string.format("Unfound %s  |  %s", catStr, zoneName))
+            btn.meta:SetText(string.format("%sUnfound %s | %s", chPrefix, catStr, zoneName))
 
             if btn.arrow then btn.arrow:Hide() end
 
@@ -590,13 +814,13 @@ function ns.RenderDossierView(parentFrame, dossierEntry, entryStoryFS)
                 elseif not isDark then
                     stateTag = "|cff6e5a42Unverified|r"
                 end
-                btn.meta:SetText(string.format("%s  •  %s  •  %s", catStr, zoneStr, stateTag))
+                btn.meta:SetText(string.format("%s%s | %s | %s", chPrefix, catStr, zoneStr, stateTag))
             else
                 btn.icon:SetTexture("Interface\\Icons\\INV_Misc_QuestionMark")
                 btn.icon:SetDesaturated(false)
                 btn.icon:SetVertexColor(1.0, 1.0, 1.0, 1.0)
                 btn.title:SetText(clueKey)
-                btn.meta:SetText("Harvested Clue")
+                btn.meta:SetText(chPrefix .. "Harvested Clue")
             end
         end
 
@@ -612,6 +836,9 @@ end
 function ns.HideDossierClues()
     for _, btn in ipairs(clueButtons) do
         btn:Hide()
+    end
+    for _, chBox in ipairs(chapterBoxes) do
+        chBox:Hide()
     end
     local main = ChronicleWeaverMainFrame
     if main and main.readerPanel and main.readerPanel.storyScrollChild then

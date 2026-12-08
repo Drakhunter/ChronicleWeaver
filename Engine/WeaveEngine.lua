@@ -277,6 +277,20 @@ function ns.RebuildLoreWeb()
             end
         end
 
+        -- Seed with any puzzle-piece clues attached directly to dossier chapters
+        if type(dossier.chapters) == "table" then
+            for _, ch in ipairs(dossier.chapters) do
+                if type(ch.clues) == "table" then
+                    for _, cKey in ipairs(ch.clues) do
+                        if not cluesMap[cKey] and (not ns.LoreByKey or ns.LoreByKey[cKey]) then
+                            cluesMap[cKey] = true
+                            table.insert(ns.DossierClues[dKey], cKey)
+                        end
+                    end
+                end
+            end
+        end
+
         local compiledPatterns = GetDossierCompiledPatterns(dossier)
         local dZones = dossier.zones
         local hasDossierZones = (dZones and #dZones > 0)
@@ -387,4 +401,137 @@ function ns.GetConnectedLore(entryKey)
     end
 
     return connected
+end
+
+-- -------------------------------------------------------------------------
+-- Multi-Chapter Dossier Puzzle-Piece Resolution
+-- Maps static chapter puzzle pieces and dynamically harvested quests/books/
+-- relics/gossip into chronological dossier chapters.
+-- -------------------------------------------------------------------------
+local function ScoreEntryForChapter(entry, ch, chZones, chTriggers)
+    if not entry then return 0 end
+    local score = 0
+    local searchLower, titleLower = GetEntrySearchLower(entry)
+
+    if type(ch.keywords) == "table" then
+        for _, kw in ipairs(ch.keywords) do
+            if type(kw) == "string" and #kw >= 3 then
+                local lkw = kw:lower()
+                if titleLower:find(lkw, 1, true) then
+                    score = score + 3
+                elseif searchLower:find(lkw, 1, true) then
+                    score = score + 2
+                end
+            end
+        end
+    end
+
+    if entry.zone and entry.zone ~= "" and chZones[entry.zone:lower()] then
+        score = score + 2
+    end
+    if entry.triggerValue and type(entry.triggerValue) == "string" and chTriggers[entry.triggerValue:lower()] then
+        score = score + 2
+    end
+    return score
+end
+
+function ns.GetDossierChapterBreakdown(dossierEntry)
+    if not dossierEntry or type(dossierEntry.chapters) ~= "table" or #dossierEntry.chapters == 0 then
+        return {}, 0, 0, {}
+    end
+
+    local chapterStates = {}
+    local clueToChapterIdx = {}
+    local assignedStatic = {}
+    local chZonesByIdx = {}
+    local chTriggersByIdx = {}
+
+    for i, ch in ipairs(dossierEntry.chapters) do
+        local pieces = {}
+        local pieceSeen = {}
+        local zMap = {}
+        local tMap = {}
+
+        if type(ch.clues) == "table" then
+            for _, cKey in ipairs(ch.clues) do
+                local cEntry = ns.LoreByKey and ns.LoreByKey[cKey]
+                if (not ns.LoreByKey) or cEntry then
+                    if not pieceSeen[cKey] then
+                        pieceSeen[cKey] = true
+                        table.insert(pieces, cKey)
+                    end
+                    assignedStatic[cKey] = true
+                    if not clueToChapterIdx[cKey] then
+                        clueToChapterIdx[cKey] = i
+                    end
+                    if cEntry then
+                        if cEntry.zone and cEntry.zone ~= "" and cEntry.zone ~= "Unknown" and cEntry.zone ~= "Azeroth" then
+                            zMap[cEntry.zone:lower()] = true
+                        end
+                        if cEntry.triggerValue and type(cEntry.triggerValue) == "string" then
+                            tMap[cEntry.triggerValue:lower()] = true
+                        end
+                    end
+                end
+            end
+        end
+
+        chZonesByIdx[i] = zMap
+        chTriggersByIdx[i] = tMap
+        chapterStates[i] = {
+            index = i,
+            chapter = ch,
+            pieces = pieces,
+            pieceSeen = pieceSeen,
+            unlockedCount = 0,
+            totalCount = 0,
+            isUnlocked = false,
+            isComplete = false,
+        }
+    end
+
+    -- Route additional matched clues (e.g. harvested quests, books, gossip, relics)
+    -- into the best-matching chronological chapter.
+    local allClues = ns.GetDossierClues and ns.GetDossierClues(dossierEntry.key) or {}
+    for _, cKey in ipairs(allClues) do
+        if not assignedStatic[cKey] then
+            local cEntry = ns.LoreByKey and ns.LoreByKey[cKey]
+            local bestIdx = 1
+            local bestScore = 0
+            for i, ch in ipairs(dossierEntry.chapters) do
+                local s = ScoreEntryForChapter(cEntry, ch, chZonesByIdx[i], chTriggersByIdx[i])
+                if s > bestScore then
+                    bestScore = s
+                    bestIdx = i
+                end
+            end
+            local st = chapterStates[bestIdx]
+            if st and not st.pieceSeen[cKey] then
+                st.pieceSeen[cKey] = true
+                table.insert(st.pieces, cKey)
+            end
+            clueToChapterIdx[cKey] = bestIdx
+        end
+    end
+
+    local unlockedChaptersCount = 0
+    local totalChaptersCount = #chapterStates
+    for _, st in ipairs(chapterStates) do
+        local uCount = 0
+        for _, pKey in ipairs(st.pieces) do
+            local pEntry = ns.LoreByKey and ns.LoreByKey[pKey]
+            if pEntry and ns.IsEntryUnlocked and ns.IsEntryUnlocked(pEntry) then
+                uCount = uCount + 1
+            end
+        end
+        st.unlockedCount = uCount
+        st.totalCount = #st.pieces
+        st.isUnlocked = (uCount > 0)
+        st.isComplete = (st.totalCount > 0 and uCount >= st.totalCount)
+        if st.isUnlocked then
+            unlockedChaptersCount = unlockedChaptersCount + 1
+        end
+    end
+
+    return chapterStates, unlockedChaptersCount, totalChaptersCount, clueToChapterIdx
 end

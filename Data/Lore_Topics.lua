@@ -26,6 +26,36 @@ ns.RawLoreTopics = {
         synthesis = "Cross-referencing ancient Highborne star-charts with elemental readings from Zephras Isle reveals that the Skyborne split is no mere political disagreement. The Alliance-aligned High Order seeks to stabilize the failing Skywall wards through disciplined arcane geometry, whereas the Horde-aligned Windshapers believe the planar barrier can never be resealed—and that mortals must instead channel the raw fury of the storm before Al'Akir's lieutenants reclaim the island.",
         leads = "Survey the tempest shrines across Zephras Isle (Levels 1-12) and trace Highborne coastal ruins along the Bay of Storms in Azshara.",
         related = { "zone:Zephras Isle", "npc:Vaelis Windstrider", "npc:Stormcaller Kaelen" },
+        chapters = {
+            {
+                title = "Chapter I: The Ten-Thousand-Year Cyclone",
+                clues = { "zone:Zephras Isle" },
+                keywords = { "Zephras", "Skyborne", "Cyclone", "Sundering", "Mists" },
+                hint = "Set foot on Zephras Isle or complete early island origin quests and books to unseal this chapter.",
+                text = "When the first Well of Eternity imploded ten millennia ago, a fleet of Highborne vessels crossing the central seas was swept into an unbreakable planar updraft. Caught between Azeroth and the outer borders of Skywall, those survivors drifted behind an impenetrable tempest wall, adapting over generations into the wind-touched Skyborne of Zephras Isle.",
+            },
+            {
+                title = "Chapter II: Compact of the High Order",
+                clues = { "npc:Vaelis Windstrider" },
+                keywords = { "High Order", "Vaelis", "Windstrider", "Wards", "Geometry" },
+                hint = "Seek out High Arcanist Vaelis Windstrider on Zephras Isle or log Alliance-aligned Skyborne chronicles.",
+                text = "As tremors cracked the island's outer cyclone barrier, High Arcanist Vaelis Windstrider rallied scholars of the High Order around the disciplined Highborne geometry of their ancestors. Convinced that Skywall's storms would swallow the archipelago unless every broken tempest pylon was recalibrated, Vaelis led the High Order into formal alliance with Stormwind and Darnassus.",
+            },
+            {
+                title = "Chapter III: Fury of the Windshapers",
+                clues = { "npc:Stormcaller Kaelen", "npc:Thrall" },
+                keywords = { "Windshapers", "Windshaper", "Kaelen", "Stormcaller", "Horde", "Tempest" },
+                hint = "Locate Primarch Stormcaller Kaelen or Horde emissaries speaking with Warchief Thrall about Skyborne pacts.",
+                text = "In open defiance of the High Order's arcane chains, Primarch Stormcaller Kaelen embraced the raw elemental winds rushing across Zephras Isle's jagged peaks. Recognizing spiritual kinship with the shamanic traditions of Thrall and the Earthen Ring, Kaelen led the Windshapers into the New Horde -- swearing to bend Skywall's lightning rather than lock it away.",
+            },
+            {
+                title = "Chapter IV: The Fractured Threshold of Skywall",
+                clues = { "npc:Archivist Taelis Windwatcher", "zone:Azshara" },
+                keywords = { "Taelis", "Skywall", "Al'Akir", "Azshara", "Obelisk", "Planar" },
+                hint = "Confer with Archivist Taelis Windwatcher on Zephras Isle and survey the ancient Highborne coastlines of Azshara.",
+                text = "By cross-checking pre-Sundering star-charts from Azshara against failing tempest shrines on Zephras Isle, Archivist Taelis Windwatcher proved that Skywall's planar boundary continues to thin. Whether stabilized by the High Order's discipline or harnessed through Windshaper shamanism, both halves of the Skyborne now guard a perilous threshold against Al'Akir's elemental winds.",
+            },
+        },
     },
 
     -- =====================================================================
@@ -48,6 +78,36 @@ ns.RawLoreTopics = {
         synthesis = "Why would Emperor Dagran Thaurissan risk an elite strike team inside the heart of Ironforge's mountain just to loot ancient tombs? Field reports from the Hall of Thanes indicate Dirgehammer's sappers are not after gold: they are hunting the original Stone Charters of Modimus Anvilmar. With Princess Moira Bronzebeard now wed to Thaurissan in Blackrock Depths, possessing the Anvilmar royal seal would give the Dark Iron Emperor a legal claim to the High Throne of Ironforge itself.",
         leads = "Descend into The Hall of Thanes beneath Old Ironforge (Levels 13-18), confront Overseer Durgen Dirgehammer and Thane Faldrim Anvilmar, then trace the conspiracy south to Blackrock Depths.",
         related = { "zone:Hall of Thanes", "zone:Ironforge", "zone:Dun Morogh", "zone:Loch Modan", "zone:Searing Gorge", "zone:Blackrock Depths", "npc:King Magni Bronzebeard", "npc:Faldrim Anvilmar", "npc:Durgen Dirgehammer", "npc:Emperor Dagran Thaurissan", "npc:Princess Moira Bronzebeard" },
+        chapters = {
+            {
+                title = "Chapter I: The Anvilmar Schism",
+                clues = { "zone:Ironforge", "zone:Dun Morogh", "npc:King Magni Bronzebeard", "npc:Historian Karnik" },
+                keywords = { "Anvilmar", "Modimus", "Three Hammers", "Bronzebeard", "Ironforge", "Dun Morogh" },
+                hint = "Visit Ironforge and snowy Dun Morogh, or speak with King Magni Bronzebeard and Historian Karnik.",
+                text = "Centuries ago, High King Modimus Anvilmar ruled all dwarves beneath the mountain of Ironforge until his death tore apart the fragile balance among the Bronzebeard, Wildhammer, and Dark Iron clans. Through Historian Karnik's succession rolls in King Magni Bronzebeard's Hall of Explorers, travelers uncover how Sorcerer-Thane Thaurissan's bitter defeat forced the Dark Irons out of Dun Morogh forever.",
+            },
+            {
+                title = "Chapter II: Breach Beneath the Great Forge",
+                clues = { "zone:Hall of Thanes", "npc:Faldrim Anvilmar", "npc:Durgen Dirgehammer", "npc:Thane Kurdran's Envoy" },
+                keywords = { "Hall of Thanes", "Old Ironforge", "Faldrim", "Dirgehammer", "Tomb", "Crypt" },
+                hint = "Delve into the Hall of Thanes beneath Old Ironforge to uncover Durgen Dirgehammer, Thane Faldrim Anvilmar, and the High Thane's Chronicler.",
+                text = "Directly beneath Ironforge's bustling Commons, Dark Iron tunneling engines breached the sealed west vaults of the Hall of Thanes under Overseer Durgen Dirgehammer. Waking the petrifying ghost of Thane Faldrim Anvilmar beside the ancient sarcophagi, Dirgehammer's sappers hunted not for coin, but for Modimus Anvilmar's buried royal charters -- witnessed and recorded by the High Thane's Chronicler.",
+            },
+            {
+                title = "Chapter III: The Frontier Excavations",
+                clues = { "zone:Loch Modan", "zone:Searing Gorge", "npc:Brann Bronzebeard", "npc:Librarian Mae Paledust" },
+                keywords = { "Loch Modan", "Searing Gorge", "Stonewrought", "Brann", "Mae Paledust", "Excavation" },
+                hint = "Explore Loch Modan and Searing Gorge, and consult Brann Bronzebeard or Librarian Mae Paledust.",
+                text = "Outside Khaz Modan's gates, the war of the dwarven clans left open scars from Loch Modan's Stonewrought Dam to the blasted crater of Searing Gorge. While Brann Bronzebeard and Librarian Mae Paledust cataloged ancient Earthen tablets, Dark Iron saboteurs dug tirelessly toward the mountain roots to reunite lost charters with Blackrock Mountain.",
+            },
+            {
+                title = "Chapter IV: The Imperial Marriage in Shadowforge",
+                clues = { "zone:Blackrock Depths", "npc:Emperor Dagran Thaurissan", "npc:Princess Moira Bronzebeard", "item:11000" },
+                keywords = { "Shadowforge", "Dagran", "Moira", "Blackrock Depths", "Emperor", "Marriage" },
+                hint = "Recover the Shadowforge Key and enter Blackrock Depths to confront Emperor Dagran Thaurissan and Princess Moira Bronzebeard.",
+                text = "Deep inside Blackrock Depths, every stolen rune from Old Ironforge snapped into chilling focus. Emperor Dagran Thaurissan did not kidnap Princess Moira Bronzebeard out of brute cruelty -- the proud Bronzebeard heiress married him willingly and carries an heir uniting both bloodlines. Had Dirgehammer returned Anvilmar's royal seal through Shadowforge's locked gates, Thaurissan's child could claim Ironforge's throne by right of blood and law.",
+            },
+        },
     },
 
     -- =====================================================================
@@ -70,6 +130,36 @@ ns.RawLoreTopics = {
         synthesis = "Every link in the Defias chain leads back to Stormwind Keep. The same noble faction led by Lady Katrana Prestor that bankrupted the Stonemasons also blocked troop deployments to Westfall, Redridge, and Duskwood. Even more damning: shipping manifests recovered from the Deadmines match supply crates found inside Alcaz Prison—the exact island redoubt where High King Varian Wrynn was secretly held after his diplomatic vessel bound for Theramore was ambushed.",
         leads = "Infiltrate The Deadmines in Westfall (Levels 17-24), quell Bazil Thredd's riot in The Stockade (Levels 24-32), and storm Alcaz Prison in Dustwallow Marsh (Levels 48-53).",
         related = { "zone:Stormwind City", "zone:Elwynn Forest", "zone:Westfall", "zone:Redridge Mountains", "zone:The Deadmines", "zone:The Stockade", "zone:Dustwallow Marsh", "zone:Alcaz Prison", "npc:Edwin VanCleef", "npc:Mr. Smite", "npc:Bazil Thredd", "npc:King Varian Wrynn", "npc:Warden Kaelen Vance", "npc:Lady Katrana Prestor", "npc:Highlord Bolvar Fordragon", "npc:Master Mathias Shaw", "npc:Gryan Stoutmantle" },
+        chapters = {
+            {
+                title = "Chapter I: The Stonemasons' Betrayal in Stormwind",
+                clues = { "zone:Stormwind City", "zone:Elwynn Forest", "npc:Master Mathias Shaw", "npc:Highlord Bolvar Fordragon" },
+                keywords = { "Stonemason", "Stormwind", "Elwynn", "Bandana", "Northshire", "Goldshire", "SI:7", "Nobles" },
+                hint = "Explore Stormwind City and Elwynn Forest, speak with Master Mathias Shaw or Highlord Bolvar Fordragon, and archive early Defias quests.",
+                text = "After the First War left Stormwind City in smoking ruins, Master Edwin VanCleef and his Stonemasons Guild poured ten years of sweat into raising its gleaming white battlements. Yet when the bill came due, the House of Nobles pleaded an empty treasury, sparking the bloody Stonemason riot that claimed Queen Tiffin Wrynn's life. Driven from Elwynn Forest while SI:7 under Master Mathias Shaw watched Stormwind's canals harden into factions, the cheated builders bound red cloth around their faces and vanished westward.",
+            },
+            {
+                title = "Chapter II: The Dust Bowl of Westfall & The People's Militia",
+                clues = { "zone:Westfall", "zone:Redridge Mountains", "npc:Gryan Stoutmantle", "npc:Magistrate Solomon" },
+                keywords = { "Westfall", "Sentinel Hill", "Militia", "Stoutmantle", "Moonbrook", "Redridge", "Solomon", "Furlbrow", "Saldean" },
+                hint = "Venture through Westfall and Redridge Mountains, report to Gryan Stoutmantle or Magistrate Solomon, and record People's Militia quests.",
+                text = "Without Stormwind's army to patrol the frontier, Westfall fell to harvest golems, riverpaw gnolls, and the rapidly organizing Defias Brotherhood occupying Moonbrook and Furlbrow's farmsteads. At Sentinel Hill, Gryan Stoutmantle forged farmers into the People's Militia, begging Stormwind Keep for reinforcements -- just as Magistrate Solomon pleaded in vain from Lakeshire in the Redridge Mountains. Suspiciously, every plea sent north met bureaucratic paralysis.",
+            },
+            {
+                title = "Chapter III: The Ironclad Juggernaut of the Deadmines",
+                clues = { "zone:The Deadmines", "npc:Edwin VanCleef", "npc:Mr. Smite", "npc:Captain Greenskin" },
+                keywords = { "Deadmines", "VanCleef", "Smite", "Greenskin", "Juggernaut", "Goblin", "Cookie", "Foundry" },
+                hint = "Breach The Deadmines beneath Moonbrook and gather the chronicles of Edwin VanCleef, Mr. Smite, and Captain Greenskin.",
+                text = "Tracking Defias couriers into the flooded shafts of The Deadmines below Moonbrook, Stormwind investigators discovered no ragtag bandit hideout, but a colossal industrial shipyard. Surrounded by goblin foundry engineers, towering first mate Mr. Smite, and pirate skipper Captain Greenskin, Edwin VanCleef was finishing a massive ironclad juggernaut warship built to blast Stormwind Harbor directly from the sea -- funded by mysterious gold deliveries from within the capital itself.",
+            },
+            {
+                title = "Chapter IV: The Stockade Riot, Alcaz Prison & The Dragon Behind the Throne",
+                clues = { "zone:The Stockade", "npc:Bazil Thredd", "npc:Warden Thelwater", "zone:Dustwallow Marsh", "zone:Alcaz Prison", "npc:King Varian Wrynn", "npc:Warden Kaelen Vance", "npc:Lady Katrana Prestor", "npc:Marshal Windsor" },
+                keywords = { "Stockade", "Thredd", "Thelwater", "Prestor", "Katrana", "Windsor", "Varian", "Wrynn", "Alcaz", "Vance" },
+                hint = "Quell the Stormwind Stockade riot (Bazil Thredd & Warden Thelwater), trace Marshal Windsor and Lady Katrana Prestor, and storm Alcaz Prison in Dustwallow Marsh.",
+                text = "As VanCleef's lieutenants including Bazil Thredd sparked a coordinated riot inside Warden Thelwater's Stormwind Stockade to tie down the city watch, the final puzzle piece surfaced across the sea on Alcaz Island in Dustwallow Marsh. Matching cargo manifests connected Defias kidnappers directly to High Warden Kaelen Vance's offshore cells in Alcaz Prison, where King Varian Wrynn had been secretly held -- all orchestrated by Lady Katrana Prestor inside Stormwind Keep, whom Marshal Windsor unmasked as the black dragon Onyxia.",
+            },
+        },
     },
 
     -- =====================================================================
@@ -92,6 +182,36 @@ ns.RawLoreTopics = {
         synthesis = "Rath'mael's ritual in the Ruins of Lordaeron is no isolated incursion—it is a surgical strike directed from the Eastern Plaguelands. By turning the lingering royal spirits of Capital City into an anchor for Kel'Thuzad's blight magic, the Scourge aims to collapse the ceiling of the Undercity from directly above while the Forsaken war effort is tied down fighting Southshore in Hillsbrad.",
         leads = "Purge Necromancer Rath'mael from the Ruins of Lordaeron (Levels 15-20), dismantle Darkmaster Gandling's academy in Scholomance (Levels 58-60), and challenge Baron Rivendare in Stratholme (Levels 58-60).",
         related = { "zone:Undercity", "zone:Tirisfal Glades", "zone:Ruins of Lordaeron", "zone:Hillsbrad Foothills", "zone:Western Plaguelands", "zone:Eastern Plaguelands", "zone:Scholomance", "zone:Stratholme", "npc:Lady Sylvanas Windrunner", "npc:Rath'mael", "npc:Darkmaster Gandling", "npc:Ras Frostwhisper", "npc:Baron Rivendare", "npc:Ramstein the Gorger", "npc:Kel'Thuzad", "npc:Pamela Redpath", "npc:Nathanos Blightcaller" },
+        chapters = {
+            {
+                title = "Chapter I: Parricide in Capital City & Birth of the Forsaken",
+                clues = { "zone:Undercity", "zone:Tirisfal Glades", "npc:Lady Sylvanas Windrunner", "npc:Varimathras" },
+                keywords = { "Undercity", "Tirisfal", "Sylvanas", "Terenas", "Varimathras", "Forsaken", "Apothecarium" },
+                hint = "Enter Tirisfal Glades and the Undercity, and uncover the chronicles of Lady Sylvanas Windrunner and Varimathras.",
+                text = "When Prince Arthas Menethil plunged Frostmourne through King Terenas's heart inside Capital City's rose-strewn throne room, Lordaeron perished in a single evening. Yet when the Lich King's telepathic grip cracked years later, fallen ranger-general Sylvanas Windrunner liberated half of Tirisfal's undead, toppling two Dreadlords and forcing Varimathras to kneel as the Forsaken claimed the Undercity beneath the murdered king's palace.",
+            },
+            {
+                title = "Chapter II: Necromancer Rath'mael's Siege Above the Crypts",
+                clues = { "zone:Ruins of Lordaeron", "npc:Rath'mael", "zone:Hillsbrad Foothills" },
+                keywords = { "Rath'mael", "Ruins of Lordaeron", "Hillsbrad", "Southshore", "Tarren Mill", "Courtyard" },
+                hint = "Cleanse the Ruins of Lordaeron above Undercity (Necromancer Rath'mael) and patrol the contested border of Hillsbrad Foothills.",
+                text = "While Forsaken Deathguard regiments fought pitched battles across Hillsbrad Foothills between Tarren Mill and Southshore, Scourge infiltrators crept silently back into the shattered marble gardens above Undercity. Within the Ruins of Lordaeron, Necromancer Rath'mael wove dark anchors around the restless spirits of Terenas's butchered court, attempting to collapse the vault ceiling directly down onto Sylvanas's seat.",
+            },
+            {
+                title = "Chapter III: The Bone Vaults of Scholomance & Darrowshire's Ghosts",
+                clues = { "zone:Western Plaguelands", "zone:Scholomance", "npc:Darkmaster Gandling", "npc:Ras Frostwhisper", "npc:Doctor Theolen Krastinov", "npc:Pamela Redpath", "item:13704" },
+                keywords = { "Scholomance", "Gandling", "Frostwhisper", "Krastinov", "Caer Darrow", "Pamela", "Darrowshire", "Andorhal", "Skeleton Key" },
+                hint = "Explore Western Plaguelands (Pamela Redpath in Darrowshire), forge the Skeleton Key, and conquer Darkmaster Gandling's Scholomance.",
+                text = "Across the blighted fields of the Western Plaguelands, where little Pamela Redpath's spirit lingers beside Darrowshire's ruined battleground, every trail of Rath'mael's supply line pointed toward Caer Darrow's island academy. Unlocked only by forging the Skeleton Key at Andorhal, Scholomance under Darkmaster Gandling, Lich Ras Frostwhisper, and Doctor Theolen Krastinov churns out endless plague alchemists and butchered abominations.",
+            },
+            {
+                title = "Chapter IV: The Burning Streets of Stratholme & Naxxramas Above",
+                clues = { "zone:Eastern Plaguelands", "zone:Stratholme", "npc:Baron Rivendare", "npc:Ramstein the Gorger", "npc:Baroness Anastari", "npc:Nathanos Blightcaller", "npc:Kel'Thuzad", "item:12382" },
+                keywords = { "Stratholme", "Rivendare", "Ramstein", "Anastari", "Nathanos", "Kel'Thuzad", "Key to the City", "Eastern Plaguelands" },
+                hint = "Recover the Key to the City in burning Stratholme, cross paths with Nathanos Blightcaller, and confront Kel'Thuzad's commanders.",
+                text = "At the eastern edge of Lordaeron, the nightmare culminated inside the perpetually burning ruins of Stratholme. Beyond Magistrate Barthilas's Key to the City, Baroness Anastari's banshee ziggurats and the colossal abomination Ramstein the Gorger -- sworn nemesis of Nathanos Blightcaller -- guard Baron Rivendare's Slaughter Square, executing marching orders sent straight down from Archlich Kel'Thuzad floating in Naxxramas above.",
+            },
+        },
     },
 
     -- =====================================================================
@@ -114,6 +234,36 @@ ns.RawLoreTopics = {
         synthesis = "Why can fanatics who murder the innocent still call upon the Holy Light, and why does the Crusade sabotage the Argent Dawn at every turn? Testimonies from Stratholme and the Scarlet Monastery point to a horrifying truth: Grand Crusader Dathrohan was slain during the early battles in Stratholme, and his corpse was possessed by the Nathrezim dreadlord Balnazzar. Every Scarlet atrocity has been engineered by a demon of the Burning Legion to ensure the living never unite against the undead.",
         leads = "Storm the four wings of the Scarlet Monastery in Tirisfal Glades (Levels 32-45) and confront the Crimson Bastion inside Stratholme (Levels 58-60).",
         related = { "zone:Scarlet Monastery", "zone:Tirisfal Glades", "zone:Ruins of Lordaeron", "zone:Western Plaguelands", "zone:Eastern Plaguelands", "zone:Stratholme", "npc:High Inquisitor Whitemane", "npc:Scarlet Commander Mograine", "npc:Herod", "npc:Arcanist Doan", "npc:Grand Crusader Dathrohan", "npc:Tirion Fordring", "npc:Taelan Fordring" },
+        chapters = {
+            {
+                title = "Chapter I: Ashes of the Silver Hand",
+                clues = { "zone:Tirisfal Glades", "zone:Western Plaguelands", "npc:Tirion Fordring", "npc:Leonid Barthalomew the Revered" },
+                keywords = { "Silver Hand", "Uther", "Tirion", "Leonid", "Barthalomew", "Refugees" },
+                hint = "Explore Tirisfal Glades and Western Plaguelands, and locate exiled paladin Tirion Fordring or Argent scholar Leonid Barthalomew.",
+                text = "Following Uther the Lightbringer's murder and Lordaeron's collapse, stunned survivors of the Knights of the Silver Hand rallied behind the banner of a red flame to drive back the undead tide. Yet men of honor like exiled Tirion Fordring and Argent Dawn champion Leonid Barthalomew watched in dismay as fear twisted that righteous defense into paranoid obsession.",
+            },
+            {
+                title = "Chapter II: The Four Wings of the Scarlet Monastery",
+                clues = { "zone:Scarlet Monastery", "npc:Herod", "npc:Arcanist Doan", "npc:High Inquisitor Whitemane" },
+                keywords = { "Scarlet Monastery", "Herod", "Doan", "Whitemane", "Armory", "Cathedral", "Library", "Graveyard" },
+                hint = "Breach the Scarlet Monastery in Tirisfal Glades to uncover Herod, Arcanist Doan, and High Inquisitor Whitemane.",
+                text = "Behind the ivy-draped cloisters of the Scarlet Monastery in Tirisfal Glades, four isolated chambers forged the Crusade's iron discipline. In the Library, Arcanist Doan purged unapproved histories; in the Armory, Herod drilled elite myrmidons; and inside the sunlit Cathedral, High Inquisitor Sally Whitemane preached total extermination of every outsider touched by Azeroth's sorrows.",
+            },
+            {
+                title = "Chapter III: Parricide of the Ashbringer & Hearthglen's Watch",
+                clues = { "npc:Scarlet Commander Mograine", "npc:High Inquisitor Fairbanks", "npc:Taelan Fordring", "zone:Eastern Plaguelands" },
+                keywords = { "Renault", "Fairbanks", "Taelan", "Hearthglen", "Parricide", "Cathedral" },
+                hint = "Confront Scarlet Commander Mograine, find High Inquisitor Fairbanks's hidden tomb, and witness Taelan Fordring's tragedy.",
+                text = "Inside the Cathedral's sealed back wall, the buried corpse of High Inquisitor Fairbanks revealed why the Monastery truly feared the truth: Scarlet Commander Renault Mograine had betrayed and murdered his own father Alexandros for power. Elsewhere in Hearthglen, young Highlord Taelan Fordring slowly realized his beloved crimson order murdered living farmers as readily as ghouls.",
+            },
+            {
+                title = "Chapter IV: The Dreadlord Inside the Crimson Bastion",
+                clues = { "zone:Stratholme", "zone:Ruins of Lordaeron", "npc:Grand Crusader Dathrohan", "item:22691" },
+                keywords = { "Dathrohan", "Balnazzar", "Crimson", "Bastion", "Stratholme", "Corrupted Ashbringer" },
+                hint = "Infiltrate the Crimson Bastion of Stratholme to unmask Grand Crusader Dathrohan, or bring the Corrupted Ashbringer to light.",
+                text = "Only inside the barricaded Crimson Bastion of Stratholme did the final horror snap into place: original Silver Hand founder Saidan Dathrohan had fallen years earlier and been hollowed out as a meat-puppet by the Nathrezim dreadlord Balnazzar. Every Scarlet massacre, every purge of innocent refugees, and even Taelan's murder served the Burning Legion's grand design to divide humanity.",
+            },
+        },
     },
 
     -- =====================================================================
@@ -136,6 +286,36 @@ ns.RawLoreTopics = {
         synthesis = "They did not march from Silverpine—they were summoned twice from the same Emerald Dream prison. While Arugal used Ur's arcane rituals in Shadowfang Keep, the Kaldorei sentinel Velinde Starsong wielded a sacred relic called the Scythe of Elune to call Worgen against demons in Ashenvale and Felwood. Travelling south to seek Arugal's counsel, Velinde was ambushed in Roland's Doom in Duskwood, leaving the Scythe buried in the dark mines to continuously tear open portals for the pack.",
         leads = "Ascend Shadowfang Keep in Silverpine Forest (Levels 22-30) to face Archmage Arugal, and investigate the cursed mines of Duskwood (Levels 18-30).",
         related = { "zone:Silverpine Forest", "zone:Shadowfang Keep", "zone:Duskwood", "zone:Ashenvale", "zone:Felwood", "npc:Archmage Arugal", "npc:Baron Silverlaine", "npc:Commander Springvale", "npc:Lord Ello Ebonlocke", "npc:Sven Yorgen", "npc:Morbent Fel", "npc:Abercrombie" },
+        chapters = {
+            {
+                title = "Chapter I: The Forbidden Treatise of Ur",
+                clues = { "zone:Silverpine Forest", "item:6283", "npc:Keeper Bel'dugur" },
+                keywords = { "Book of Ur", "Ur", "Bel'dugur", "Dalaran", "Treatise", "Extraplanar" },
+                hint = "Patrol Silverpine Forest, recover The Book of Ur, or visit Keeper Bel'dugur in Undercity.",
+                text = "Even before the Scourge overwhelmed Lordaeron, the reclusive Kirin Tor wizard Ur documented ferocious wolf-like predators trapped behind an Emerald Dream barrier. Years later, Keeper Bel'dugur in Undercity's Apothecarium pieced together how Ur's banned folio passed directly into the hands of Archmage Arugal when Dalaran fell.",
+            },
+            {
+                title = "Chapter II: Shadowfang Keep & The Night-Curse of Pyrewood",
+                clues = { "zone:Shadowfang Keep", "npc:Archmage Arugal", "npc:Baron Silverlaine", "npc:Commander Springvale" },
+                keywords = { "Shadowfang", "Arugal", "Silverlaine", "Springvale", "Pyrewood", "Gilneas", "Sons of Arugal" },
+                hint = "Ascend Shadowfang Keep in Silverpine Forest and record the fates of Archmage Arugal, Baron Silverlaine, and Commander Springvale.",
+                text = "Defying Gilneas's Greymane Wall to defend northern Silverpine Forest from undead hordes, Archmage Arugal followed Ur's forbidden summoning circles -- tearing pack after pack of feral worgen into Azeroth. When the uncontrollable beasts slaughtered Baron Silverlaine and Commander Springvale's garrison inside Shadowfang Keep, grief-maddened Arugal claimed the keep as father to the pack, infecting Pyrewood's villagers beneath every moon.",
+            },
+            {
+                title = "Chapter III: Velinde Starsong's March from Ashenvale",
+                clues = { "zone:Ashenvale", "zone:Felwood", "relic:ScytheOfElune" },
+                keywords = { "Velinde", "Starsong", "Scythe", "Elune", "Ashenvale", "Felwood", "Belysra" },
+                hint = "Trace the Scythe of Elune chronicle and explore Ashenvale and Felwood.",
+                text = "Meanwhile across the Great Sea in Ashenvale and Felwood, Kaldorei sentinel Velinde Starsong prayed for aid against the Burning Legion and was gifted The Scythe of Elune. Summoning the same extraplanar worgen against satyrs and demons until the packs vanished inexplicably into the woods, Velinde heard rumors of Arugal in the Eastern Kingdoms and sailed south seeking answers.",
+            },
+            {
+                title = "Chapter IV: Roland's Doom & The Terror of Duskwood",
+                clues = { "zone:Duskwood", "npc:Lord Ello Ebonlocke", "npc:Sven Yorgen", "npc:Morbent Fel", "npc:Abercrombie" },
+                keywords = { "Duskwood", "Darkshire", "Ebonlocke", "Yorgen", "Morbent", "Abercrombie", "Stitches", "Jitters", "Roland" },
+                hint = "Investigate Darkshire (Lord Ello Ebonlocke), western Duskwood (Sven Yorgen, Morbent Fel, Abercrombie), and local worgen/Night Watch quests.",
+                text = "Velinde never reached Shadowfang Keep: tracked by the Dark Riders of Deadwind Pass, she lost The Scythe of Elune inside the choked shafts of Roland's Doom beneath Duskwood. Discovered by panicked miner Jitters, the relic flooded Duskwood's mists with fresh Nightbane worgen -- compounding Mayor Ello Ebonlocke's nightmare alongside Sven Yorgen's vendetta, Morbent Fel's necromancy, and Abercrombie's abomination Stitches.",
+            },
+        },
     },
 
     -- =====================================================================
@@ -158,6 +338,36 @@ ns.RawLoreTopics = {
         synthesis = "Archmage Ansirem's field logs reveal why the dome failed: the Kirin Tor attempted to draw ley-line power directly from Lordamere Lake to accelerate reconstruction, inadvertently awakening dormant demonic seals left behind by Archimonde's ritual. If rogue summoners capture the intact spell-vaults beneath Dalaran's streets, they will possess enough concentrated ley energy to obliterate both Southshore and Tarren Mill.",
         leads = "Enter the breached City of Dalaran dungeon in the Alterac Mountains (Levels 28-33) and report findings to Archmage Ansirem Runeweaver.",
         related = { "zone:City of Dalaran", "zone:Alterac Mountains", "zone:Hillsbrad Foothills", "zone:Arathi Highlands", "npc:Archmage Ansirem", "npc:Drek'Thar", "npc:Vanndar Stormpike" },
+        chapters = {
+            {
+                title = "Chapter I: Archimonde's Sandcastle & The Violet Dome",
+                clues = { "zone:Alterac Mountains", "npc:Archmage Ansirem" },
+                keywords = { "Dome", "Archimonde", "Dalaran", "Antonidas", "Lordamere", "Crater" },
+                hint = "Travel through the Alterac Mountains crater edge and consult Archmage Ansirem Runeweaver.",
+                text = "When Archimonde the Defiler leveled Dalaran's spires with a gesture in the sand during the Third War, the surviving Kirin Tor sealed their ruined capital behind a blinding violet hemisphere anchored to Lordamere Lake. Outside the dome in the Alterac foothills, senior councilor Archmage Ansirem Runeweaver kept desperate vigil over what remained of Azeroth's premier magocracy.",
+            },
+            {
+                title = "Chapter II: The Hillsbrad Shadow War & Syndicate Opportunists",
+                clues = { "zone:Hillsbrad Foothills", "zone:Arathi Highlands" },
+                keywords = { "Syndicate", "Hillsbrad", "Arathi", "Southshore", "Tarren Mill", "Ambermill", "Perenolde" },
+                hint = "Explore Hillsbrad Foothills and Arathi Highlands, uncovering Syndicate and Alterac intrigue quests.",
+                text = "Surrounding the quarantine line from Ambermill through Hillsbrad Foothills and Arathi Highlands, disgraced Alterac nobles forged the Syndicate into ruthless scavengers. While Horde and Alliance armies bled each other between Tarren Mill and Southshore, Syndicate spies and renegade summoners probed Lordamere's mist-shrouded banks for cracks into Dalaran's intact spell-vaults.",
+            },
+            {
+                title = "Chapter III: Breach in the City of Dalaran",
+                clues = { "zone:City of Dalaran", "npc:Archmage Ansirem" },
+                keywords = { "City of Dalaran", "Violet Citadel", "Sewers", "Anomaly", "Warlocks", "Ley-Line" },
+                hint = "Enter the breached City of Dalaran dungeon in Alterac Mountains and log its inner records.",
+                text = "When the Kirin Tor siphoned deeper ley currents from Lordamere Lake to hasten reconstruction, dormant fel scars left by Archimonde cracked the violet barrier open. Inside the shattered City of Dalaran, rogue warlocks, Syndicate looters, and unstable arcane horrors spilled across the plaza and sewer tunnels, threatening to turn the Violet Citadel into a ley-bomb.",
+            },
+            {
+                title = "Chapter IV: The Alterac Winter Front",
+                clues = { "npc:Drek'Thar", "npc:Vanndar Stormpike" },
+                keywords = { "Drek'Thar", "Vanndar", "Stormpike", "Frostwolf", "Alterac Valley", "Dun Baldar" },
+                hint = "Encounter Farseer Drek'Thar and General Vanndar Stormpike in the snowy peaks of Alterac.",
+                text = "Directly north of Dalaran's failing dome, a second mountain struggle compounds the region's instability. From Dun Baldar, General Vanndar Stormpike's dwarven excavators mine the deep Alterac passes against Farseer Drek'Thar's exiled Frostwolf Clan -- ensuring no single power can ignore the volatile arcane storm humming in the valley below.",
+            },
+        },
     },
 
     -- =====================================================================
@@ -180,6 +390,36 @@ ns.RawLoreTopics = {
         synthesis = "Translating the rune-conduits across all three sites exposes a single planetary network. When Whelgar's picks breached the Wetlands Excavation Site and adventurers disturbed Archaedas in Uldaman, a fail-safe signal was transmitted across Azeroth's ley lines directly to Shaper's Terrace in Un'Goro. The awakening of celestial automata and biological purifiers in Shaper's Terrace means the Titan network has flagged mortal races as 'corrupted biological anomalies' requiring sterilization.",
         leads = "Investigate Excavation Site: Wetlands (Levels 26-31), recover the Discs of Norgannon from Archaedas in Uldaman (Levels 40-51), and ascend Shaper's Terrace in Un'Goro Crater (Levels 58-60).",
         related = { "zone:Wetlands", "zone:Excavation Site: Wetlands", "zone:Badlands", "zone:Uldaman", "zone:Un'Goro Crater", "zone:Shaper's Terrace", "npc:Archaedas", "npc:Ironaya", "npc:Custodian Aethelgard", "npc:Prime Watcher Norgal", "npc:Brann Bronzebeard", "npc:Linken" },
+        chapters = {
+            {
+                title = "Chapter I: The Buried Relay in the Wetlands",
+                clues = { "zone:Wetlands", "zone:Excavation Site: Wetlands", "npc:Prospector Ironboot", "npc:Custodian Aethelgard" },
+                keywords = { "Wetlands", "Whelgar", "Ironboot", "Aethelgard", "Excavation", "Relay" },
+                hint = "Investigate Excavation Site: Wetlands and speak with Prospector Ironboot before facing Custodian Aethelgard.",
+                text = "Beneath the red clay hills overlooking Whelgar's Retreat in the Wetlands, Prospector Ironboot's mining picks struck no ordinary vein of dwarven silver. Breaking into Excavation Site: Wetlands activated an ancient subterranean relay station -- waking stone-and-bronze overseer Custodian Aethelgard to classify the diggers as corrupted constructs needing immediate containment.",
+            },
+            {
+                title = "Chapter II: Uldaman & The Curse of Flesh",
+                clues = { "zone:Badlands", "zone:Uldaman", "npc:Archaedas", "npc:Ironaya", "npc:Brann Bronzebeard" },
+                keywords = { "Uldaman", "Badlands", "Archaedas", "Ironaya", "Norgannon", "Discs", "Earthen", "Curse of Flesh" },
+                hint = "Enter the Badlands and conquer Uldaman (Ironaya and Archaedas) alongside Brann Bronzebeard's Explorers' League quests.",
+                text = "Tracing the relay signal south to the parched Badlands led Brann Bronzebeard's Explorers' League straight into the sealed Titan vault of Uldaman. Beyond the Map Chamber giantess Ironaya and ancient stone keeper Archaedas lay the Discs of Norgannon -- shattering dwarven myth forever with proof that both dwarves and savage troggs descended from Earthen warped by the Curse of Flesh.",
+            },
+            {
+                title = "Chapter III: The Primordial Crucible of Un'Goro",
+                clues = { "zone:Un'Goro Crater", "npc:Linken" },
+                keywords = { "Un'Goro", "Pylon", "Crystal", "Linken", "Blazerunner", "Dinosaur", "Crucible" },
+                hint = "Survey Un'Goro Crater's crystal pylons and follow Linken's quest chain at Marshal's Refuge.",
+                text = "Across the Great Sea, the same Makers' architecture rises amid steam vents and colossal beasts inside Un'Goro Crater. Ringed by glowing Northern, Eastern, and Western Crystal Pylons calibrated to preserve primordial life -- where even the amnesiac adventurer Linken pieced his past together -- the crater functions as a giant evolutionary laboratory.",
+            },
+            {
+                title = "Chapter IV: Omega Purification at Shaper's Terrace",
+                clues = { "zone:Shaper's Terrace", "npc:Prime Watcher Norgal" },
+                keywords = { "Shaper's Terrace", "Norgal", "Omega", "Purification", "Sterilization", "Freya" },
+                hint = "Ascend the high waterfalls into Shaper's Terrace in Un'Goro Crater and challenge Prime Watcher Norgal.",
+                text = "When both Excavation Site: Wetlands and Uldaman suffered mortal intrusion, emergency distress pulses converged atop the hidden cliffside fortress of Shaper's Terrace above Un'Goro Crater. Presiding over Khaz'goroth and Freya's master biosphere matrix, Prime Watcher Norgal triggered the Omega Purification Protocol -- dispatching celestial automata to purge every mutated mortal form as an aberrant error.",
+            },
+        },
     },
 
     -- =====================================================================
@@ -202,6 +442,36 @@ ns.RawLoreTopics = {
         synthesis = "Why haven't the massive armies of Blackrock Mountain swept across Redridge and Stormwind already? Interrogations conducted by the Thorium Brotherhood prove that Ragnaros and Nefarian are actively at war with one another inside the mountain's veins. Every Dark Iron golem forged in the Depths and every chromatic drake bred in the Upper Spire is aimed first at seizing total control of the volcano—and whoever wins that internal war will unleash an unstoppable tide upon the Eastern Kingdoms.",
         leads = "Cut through Searing Gorge and Burning Steppes to breach Blackrock Depths (Levels 52-60), Lower Blackrock Spire (Levels 55-60), and Upper Blackrock Spire (Levels 58-60).",
         related = { "zone:Searing Gorge", "zone:Burning Steppes", "zone:Redridge Mountains", "zone:Blackrock Depths", "zone:Lower Blackrock Spire", "zone:Upper Blackrock Spire", "npc:Emperor Dagran Thaurissan", "npc:Princess Moira Bronzebeard", "npc:Ambassador Flamelash", "npc:Overlord Wyrmthalak", "npc:Warchief Rend Blackhand", "npc:General Drakkisath", "npc:Ragnaros", "npc:Nefarian", "npc:Marshal Windsor" },
+        chapters = {
+            {
+                title = "Chapter I: The Shattering of Redridge & The Thorium Front",
+                clues = { "zone:Searing Gorge", "zone:Burning Steppes", "zone:Redridge Mountains" },
+                keywords = { "Searing Gorge", "Burning Steppes", "Redridge", "Thorium Brotherhood", "Cauldron", "Blackrock" },
+                hint = "Cross Redridge Mountains into Searing Gorge and Burning Steppes, logging Thorium Brotherhood and Blackrock frontier lore.",
+                text = "When Sorcerer-Thane Thaurissan reached blindly into the Elemental Plane of Fire three hundred years ago, the apocalyptic eruption split the Redridge mountain range into the soot-choked crater of Searing Gorge and the lava fields of the Burning Steppes. At the center rose Blackrock Mountain -- watched uneasily by rebellious Dark Iron smiths of the Thorium Brotherhood and Alliance scouts from Redridge.",
+            },
+            {
+                title = "Chapter II: Shadowforge City & The Dark Iron Throne",
+                clues = { "zone:Blackrock Depths", "npc:Emperor Dagran Thaurissan", "npc:Princess Moira Bronzebeard", "npc:Ambassador Flamelash", "item:11000" },
+                keywords = { "Blackrock Depths", "Shadowforge", "Thaurissan", "Moira", "Flamelash", "Shadowforge Key", "Anvil" },
+                hint = "Earn the Shadowforge Key, enter Blackrock Depths, and encounter Ambassador Flamelash, Dagran Thaurissan, and Moira Bronzebeard.",
+                text = "Through the locked gates of Shadowforge City inside Blackrock Depths, Emperor Dagran Thaurissan rules an entire subterranean kingdom of Dark Iron smelters, enslaved golems, and molten arenas. Kept on a tight leash by Ragnaros's blazing envoy Ambassador Flamelash, Thaurissan secretly hoped his marriage to Princess Moira Bronzebeard would break the Firelord's chains and reclaim Ironforge.",
+            },
+            {
+                title = "Chapter III: Warlords of the Lower & Upper Spire",
+                clues = { "zone:Lower Blackrock Spire", "zone:Upper Blackrock Spire", "npc:Overlord Wyrmthalak", "npc:Warchief Rend Blackhand", "npc:General Drakkisath", "item:12344" },
+                keywords = { "Blackrock Spire", "Lower Blackrock", "Upper Blackrock", "Wyrmthalak", "Rend", "Blackhand", "Drakkisath", "Seal of Ascension" },
+                hint = "Hunt gems in Lower Blackrock Spire (Overlord Wyrmthalak), forge the Seal of Ascension, and breach Upper Blackrock Spire (Rend Blackhand & General Drakkisath).",
+                text = "High above Thaurissan's molten roads, the basalt towers of Lower and Upper Blackrock Spire house an entirely different empire. Under Overlord Wyrmthalak, puppet Warchief Dal'rend Blackhand, and the colossal drakonid General Drakkisath behind the Seal of Ascension doors, remnant Blackrock orcs, forest trolls, and Spirestone ogres formed the Dark Horde.",
+            },
+            {
+                title = "Chapter IV: The Two-Front War of Firelord and Dragon",
+                clues = { "zone:Molten Core", "zone:Blackwing Lair", "npc:Ragnaros", "npc:Nefarian", "npc:Marshal Windsor" },
+                keywords = { "Molten Core", "Blackwing Lair", "Ragnaros", "Nefarian", "Windsor", "Chromatic" },
+                hint = "Uncover Marshal Windsor's testimony and enter the twin raid summits: Molten Core (Ragnaros) and Blackwing Lair (Nefarian).",
+                text = "From the magma cauldron of the Molten Core below to the draconic laboratories of Blackwing Lair above, the truth saved the Eastern Kingdoms from immediate conquest: Ragnaros the Firelord and Deathwing's eldest son Nefarian hate each other with primordial fury. Caught in the crossfire where even Marshal Windsor suffered Dark Iron captivity, heroes hold the power to topple both tyrants.",
+            },
+        },
     },
 
     -- =====================================================================
@@ -224,6 +494,36 @@ ns.RawLoreTopics = {
         synthesis = "Relics salvaged from The Drowned City bear the exact sacrificial glyphs carved into the altars of the Temple of Atal'Hakkar, the Vilebranch terraces of the Hinterlands, and the Sandfury pyramid of Zul'Farrak in Tanaris. The Atal'ai did not need to complete their ritual in the Swamp of Sorrows alone—the resurfacing of the Drowned City has restored the ancient coastal ley-triangle used during the original summoning of the Soulflayer.",
         leads = "Dive into The Drowned City off Stranglethorn Vale (Levels 35-40), storm Zul'Farrak in Tanaris (Levels 44-54), and descend into the Temple of Atal'Hakkar in the Swamp of Sorrows (Levels 50-60).",
         related = { "zone:Stranglethorn Vale", "zone:The Drowned City", "zone:Swamp of Sorrows", "zone:Temple of Atal'Hakkar", "zone:The Hinterlands", "zone:Tanaris", "zone:Zul'Farrak", "npc:High Prophetess Zandris", "npc:Hakkar", "npc:Jammal'an the Prophet", "npc:Avatar of Hakkar", "npc:Shade of Eranikus", "npc:Chief Ukorz Sandscalp", "npc:Gahz'rilla", "npc:Baron Revilgaz" },
+        chapters = {
+            {
+                title = "Chapter I: Civil War of the Gurubashi & The Jungles of Stranglethorn",
+                clues = { "zone:Stranglethorn Vale", "npc:Hemet Nesingwary", "npc:Colonel Kurzen", "npc:Baron Revilgaz" },
+                keywords = { "Stranglethorn", "Gurubashi", "Booty Bay", "Revilgaz", "Kurzen", "Nesingwary", "Bloodscalp", "Skullsplitter" },
+                hint = "Traverse Stranglethorn Vale from Hemet Nesingwary and Colonel Kurzen's jungle ruins down to Baron Revilgaz in Booty Bay.",
+                text = "Centuries before goblin cranes raised Booty Bay over Stranglethorn's southern cove, the proud Gurubashi Empire commanded the entire jungle coast. Following devastating civil wars that drove Colonel Kurzen mad amidst Skullsplitter witch doctors and left Hemet Nesingwary's hunters threading overgrown temple steps, Baron Revilgaz's salvagers noticed sinister tremors stirring the outer reefs.",
+            },
+            {
+                title = "Chapter II: Resurfacing of The Drowned City",
+                clues = { "zone:The Drowned City", "npc:High Prophetess Zandris", "npc:Exile Zando'zan" },
+                keywords = { "Drowned City", "Zandris", "Zando'zan", "Naga", "Sea-Witch", "Ley-Triangle" },
+                hint = "Dive into The Drowned City off Stranglethorn's coast and uncover High Prophetess Zandris alongside Exile Zando'zan's research.",
+                text = "Thrust back toward sunlit swells by sea-floor convulsions, The Drowned City exposed forgotten Gurubashi ziggurats carved with sacrificial blood-glyphs. As High Prophetess Zandris led Spitelash and Murkgill naga covens to seize its air-pocket altars, renegade troll scholar Exile Zando'zan shared tablet rubbings in Booty Bay revealing a dormant coastal ley-triangle.",
+            },
+            {
+                title = "Chapter III: The Hinterlands Altars & The Pyramid of Zul'Farrak",
+                clues = { "zone:The Hinterlands", "zone:Tanaris", "zone:Zul'Farrak", "npc:Chief Ukorz Sandscalp", "npc:Gahz'rilla", "item:9240" },
+                keywords = { "Hinterlands", "Altar of Zul", "Jintha'Alor", "Zul'Farrak", "Tanaris", "Ukorz", "Gahz'rilla", "Mallet" },
+                hint = "Consecrate the Mallet of Zul'Farrak in The Hinterlands and storm Zul'Farrak in Tanaris against Chief Ukorz Sandscalp and Gahz'rilla.",
+                text = "The same blood-magic echoed across two other distant troll strongholds. High on the misty stepped tiers of Jintha'Alor in The Hinterlands, Vilebranch priests consecrated iron upon the Altar of Zul to forge the Mallet of Zul'Farrak -- allowing Chief Ukorz Sandscalp's Sandfury Empire in Tanaris to strike the desert gong and rouse the frost hydra Gahz'rilla.",
+            },
+            {
+                title = "Chapter IV: The Sunken Temple & The Return of Hakkar in Zul'Gurub",
+                clues = { "zone:Swamp of Sorrows", "zone:Temple of Atal'Hakkar", "zone:Zul'Gurub", "npc:Jammal'an the Prophet", "npc:Avatar of Hakkar", "npc:Shade of Eranikus", "npc:Jin'do the Hexxer", "npc:Hakkar" },
+                keywords = { "Atal'Hakkar", "Sunken Temple", "Swamp of Sorrows", "Jammal'an", "Avatar of Hakkar", "Eranikus", "Zul'Gurub", "Jin'do", "Hakkar", "Soulflayer" },
+                hint = "Cleanse the Temple of Atal'Hakkar in Swamp of Sorrows and assault Zul'Gurub to defeat Jin'do the Hexxer and Hakkar the Soulflayer.",
+                text = "Every tributary led toward the dark climax of the Soulflayer's return. In the Swamp of Sorrows, Jammal'an the Prophet called forth the Avatar of Hakkar inside the drowned Temple of Atal'Hakkar while even the green dragon Eranikus fell to nightmare. Freed by that distraction, Jin'do the Hexxer shackled five jungle Loa in Zul'Gurub -- manifesting Hakkar the Soulflayer himself atop the Altar of Blood.",
+            },
+        },
     },
 
     -- =====================================================================
@@ -246,6 +546,36 @@ ns.RawLoreTopics = {
         synthesis = "Where did an ogre clan in the Riverglades acquire precision dwarven black-powder mortars and refined steel armor? Battlefield inspections around Krol'dok Stronghold indicate that Syndicate arms-dealers from Arathi and Alterac have been secretly supplying Krol'dok's warlords—using the ogre confederacy as a battering ram to bleed both Alliance and Horde supply lines dry across the frontier.",
         leads = "Explore the contested waterways of the Riverglades (Levels 35-45) and lay siege to High Warlord Krol'dok inside Krol'dok Stronghold (Levels 40-45).",
         related = { "zone:Riverglades", "zone:Krol'dok Stronghold", "zone:Wetlands", "zone:Arathi Highlands", "zone:Alterac Mountains", "npc:High Warlord Krol'dok" },
+        chapters = {
+            {
+                title = "Chapter I: The Untamed Delta North of Thoradin's Wall",
+                clues = { "zone:Riverglades", "zone:Wetlands" },
+                keywords = { "Riverglades", "Wetlands", "Delta", "Waterway", "Timber" },
+                hint = "Chart the contested waterways of the Riverglades and adjacent Wetlands borderlands.",
+                text = "Between the soggy marshlands south of Khaz Modan and the highlands above Thoradin's Wall lay the mist-draped Riverglades -- an uncharted basin of foaming waterfalls and sunken ruins. Once Alliance logging crews and Horde outriders pushed along its river deltas, scattered ogre camps unexpectedly converged in deadly discipline.",
+            },
+            {
+                title = "Chapter II: Smuggled Steel from Arathi and Alterac",
+                clues = { "zone:Arathi Highlands", "zone:Alterac Mountains", "npc:Scout-Captain Vaelen" },
+                keywords = { "Arathi", "Alterac", "Syndicate", "Vaelen", "Smuggled", "Powder", "Stromgarde" },
+                hint = "Scout Arathi Highlands and Alterac Mountains, and obtain Scout-Captain Vaelen's intelligence dossier.",
+                text = "Tracking ambushes along the winding river roads, Scout-Captain Vaelen intercepted battered powder kegs and stamped steel ingots crossing out of Alterac and the Arathi Highlands. Disgraced human Syndicate agents and mercenaries were secretly shipping dwarven-grade siege cannons directly up the basin into ogre hands.",
+            },
+            {
+                title = "Chapter III: Rise of the Two-Headed Tyrant",
+                clues = { "zone:Krol'dok Stronghold", "npc:High Warlord Krol'dok" },
+                keywords = { "Krol'dok", "Stronghold", "Two-Headed", "Gorian", "Blood-Shamanism" },
+                hint = "Storm Krol'dok Stronghold in the Riverglades and confront High Warlord Krol'dok.",
+                text = "Behind the sheer masonry of Krol'dok Stronghold, a cunning two-headed tyrant claiming Gorian sorcerer heritage united the fractured ogre brutes into one confederacy. Combining imported Alliance artillery with dark blood-shamanism, High Warlord Krol'dok turned every fork of the Riverglades into a fortified toll-gate.",
+            },
+            {
+                title = "Chapter IV: Securing the Waterway Frontier",
+                clues = { "zone:Riverglades", "zone:Krol'dok Stronghold", "npc:Scout-Captain Vaelen", "npc:High Warlord Krol'dok" },
+                keywords = { "Krol'dok Stronghold", "Frontier", "Conspiracy", "Siege Engine" },
+                hint = "Combine Scout-Captain Vaelen's field manifests with High Warlord Krol'dok's defeat inside Krol'dok Stronghold.",
+                text = "With Krol'dok Stronghold's armories captured and High Warlord Krol'dok's war banner toppled, Scout-Captain Vaelen closed the ledger on the Riverglades campaign: the Syndicate had backed Krol'dok purely to bleed both Alliance and Horde expeditions dry while keeping the northern highland trade lanes ungoverned.",
+            },
+        },
     },
 
     -- =====================================================================
@@ -268,6 +598,36 @@ ns.RawLoreTopics = {
         synthesis = "Magical seismographs maintained by Nethergarde Keep in the Blasted Lands show that the dormant Dark Portal rift and the tower of Karazhan act as twin poles of a single dimensional conduit. Every spike of demonic activity near the Dark Portal causes reality inside Deadwind Pass to thin—drawing ghosts, demons, and scavengers to Medivh's sealed library.",
         leads = "Survey the haunted ravines of Deadwind Pass (Levels 55-60) and reinforce the wardens of Nethergarde Keep in the Blasted Lands (Levels 47-55).",
         related = { "zone:Deadwind Pass", "zone:Blasted Lands", "zone:Duskwood", "zone:Swamp of Sorrows", "npc:Lord Kazzak", "npc:Sven Yorgen" },
+        chapters = {
+            {
+                title = "Chapter I: The Last Guardian's Bargain",
+                clues = { "zone:Deadwind Pass", "item:22589" },
+                keywords = { "Deadwind", "Karazhan", "Medivh", "Atiesh", "Guardian", "Aegwynn", "Sargeras" },
+                hint = "Cross the wind-scoured crags of Deadwind Pass and trace the shattered legacy of Atiesh, Greatstaff of the Guardian.",
+                text = "Beneath the blackened cliffs of Deadwind Pass rises Karazhan, the ivory spire where Last Guardian Medivh once tapped ley lines converging from across Azeroth. Bearing Atiesh and secretly carrying the lingering spirit of the Dark Titan Sargeras, Medivh reached across the Twisting Nether to strike a fateful compact with Gul'dan -- sealing the region's doom when Khadgar and Lothar finally struck him down.",
+            },
+            {
+                title = "Chapter II: The Dark Riders of Deadwind & Duskwood",
+                clues = { "zone:Duskwood", "npc:Sven Yorgen", "relic:ScytheOfElune" },
+                keywords = { "Dark Riders", "Jitters", "Sven Yorgen", "Duskwood", "Scythe", "Addle" },
+                hint = "Investigate Sven Yorgen's homestead in Duskwood and trace The Scythe of Elune toward Deadwind Pass.",
+                text = "The tower's eerie silence never meant Karazhan stood empty. Issuing forth in shadowy cavalcades down the eastern Duskwood road, the Dark Riders of Deadwind Pass butchered Sven Yorgen's family while hunting The Scythe of Elune -- retrieving cursed artifacts back into the temporal eddies beneath Medivh's cellar.",
+            },
+            {
+                title = "Chapter III: Nethergarde's Watch Over the Blasted Lands",
+                clues = { "zone:Blasted Lands", "zone:Swamp of Sorrows" },
+                keywords = { "Blasted Lands", "Nethergarde", "Dark Portal", "Black Morass", "Swamp of Sorrows" },
+                hint = "Patrol the crimson sands of the Blasted Lands and the bordering Swamp of Sorrows.",
+                text = "Beyond the Swamp of Sorrows lies the cracked Black Morass turned into the Blasted Lands by Medivh's dimensional gateway. From the hilltop bastion of Nethergarde Keep, Archmage Khadgar's watchers discovered that the blackened frame of the Dark Portal and the spire of Karazhan resonate like twin tuning forks across the Nether.",
+            },
+            {
+                title = "Chapter IV: Doomguard Kazzak at the Tainted Scar",
+                clues = { "npc:Lord Kazzak", "zone:Blasted Lands", "zone:Deadwind Pass" },
+                keywords = { "Kazzak", "Tainted Scar", "Doomguard", "Legion", "Fel" },
+                hint = "Confront Doomguard commander Lord Kazzak inside the Tainted Scar of the Blasted Lands.",
+                text = "Refusing to retreat after the Third War, colossal Doomguard general Lord Kazzak entrenched his demon survivors inside the Tainted Scar of the Blasted Lands. As Kazzak's sorcerers probe the dormant Dark Portal frame for a way to pry it open again, spectral echoes grow ever louder within Deadwind Pass's haunted tower.",
+            },
+        },
     },
 
     -- =====================================================================
@@ -290,6 +650,36 @@ ns.RawLoreTopics = {
         synthesis = "Letters intercepted between the Cleft of Shadows and Jaedenar in Felwood confirm that the Searing Blade cultists in Ragefire Chasm are funded and directed by the Shadow Council's high command in northern Kalimdor. By corrupting young orc initiates beneath the capital while simultaneously poisoning the forests of Ashenvale and Felwood, the Council seeks to reignite total war between the Horde and the Kaldorei.",
         leads = "Descend into Ragefire Chasm beneath Orgrimmar (Levels 13-18), patrol Durotar (Levels 1-10), and root out the Shadow Council stronghold in Felwood (Levels 48-55).",
         related = { "zone:Orgrimmar", "zone:Durotar", "zone:Ragefire Chasm", "zone:Ashenvale", "zone:Felwood", "npc:Thrall", "npc:Neeru Fireblade", "npc:Taragaman the Hungerer", "npc:Jergosh the Invoker", "npc:Bazzalan" },
+        chapters = {
+            {
+                title = "Chapter I: A New Horde in Durotar & The Cleft of Shadows",
+                clues = { "zone:Durotar", "zone:Orgrimmar", "npc:Thrall", "npc:Vol'jin" },
+                keywords = { "Durotar", "Orgrimmar", "Thrall", "Vol'jin", "Grommash", "Cleft of Shadows", "Burning Blade" },
+                hint = "Explore Durotar and Orgrimmar, and speak with Warchief Thrall and Darkspear leader Vol'jin.",
+                text = "After leading his people across the Great Sea and carving Orgrimmar out of the red canyons of Durotar, Warchief Thrall vowed the New Horde would honor shamanism alongside Vol'jin's Darkspear trolls. Even while Burning Blade cultists lurked in Skull Rock outside the gates, Thrall permitted warlocks to dwell inside the Cleft of Shadows where Kor'kron guards could watch them.",
+            },
+            {
+                title = "Chapter II: The Double Agent Outside the Chasm",
+                clues = { "npc:Neeru Fireblade", "zone:Orgrimmar" },
+                keywords = { "Neeru", "Fireblade", "Informant", "Agent", "Cleft", "Searing Blade" },
+                hint = "Converse with Neeru Fireblade in Orgrimmar's Cleft of Shadows or follow Thrall's hidden intelligence quests.",
+                text = "Right outside the steaming mouth of Orgrimmar's underworld pits, orc warlock Neeru Fireblade posed as Warchief Thrall's most cooperative informant against the Searing Blade. Carefully feeding young recruits into the fiery crevices on errands to slay minor imps, Neeru silently pulled the strings of the very cult he claimed to oppose.",
+            },
+            {
+                title = "Chapter III: Cult of the Searing Blade in Ragefire Chasm",
+                clues = { "zone:Ragefire Chasm", "npc:Taragaman the Hungerer", "npc:Jergosh the Invoker", "npc:Bazzalan" },
+                keywords = { "Ragefire", "Taragaman", "Jergosh", "Bazzalan", "Invokers", "Troggs" },
+                hint = "Descend into Ragefire Chasm beneath Orgrimmar and uncover Taragaman the Hungerer, Jergosh the Invoker, and Bazzalan.",
+                text = "Far below Orgrimmar's flagstones, Ragefire Chasm burned with volcanic summoning circles rather than innocent study. Supported by Felguard brute Taragaman the Hungerer, warlock ritualist Jergosh the Invoker converted hungry troggs and rebellious orcs beneath the guidance of the cunning satyr Bazzalan -- preparing an underground dagger aimed directly at Grommash Hold.",
+            },
+            {
+                title = "Chapter IV: The Jaedenar Connection in Felwood",
+                clues = { "zone:Ashenvale", "zone:Felwood", "npc:Bazzalan", "npc:Neeru Fireblade" },
+                keywords = { "Jaedenar", "Shadow Council", "Felwood", "Ashenvale", "Satyrs", "Letter" },
+                hint = "Trace Bazzalan and Neeru Fireblade's correspondence northward across Ashenvale into Felwood's Jaedenar.",
+                text = "Intercepted dispatches carried between Bazzalan's ledge and the ruined holds of Ashenvale and Felwood proved Ragefire was merely one front in a continental plot. Directed by Shadow Council warlords entrenched at Jaedenar in Felwood, Neeru Fireblade sought to poison the New Horde from beneath its own foundations while dragging Kalimdor back into fel bloodshed.",
+            },
+        },
     },
 
     -- =====================================================================
@@ -312,6 +702,36 @@ ns.RawLoreTopics = {
         synthesis = "Why have the quilboars of Razorfen Kraul suddenly launched suicidal assaults across the Barrens? Scouts penetrating the deeper briar-crypts of Razorfen Downs discovered the horrifying truth: Charlga Razorflank brokered an unholy alliance with the Scourge lich Amnennar the Coldbringer. While the Horde's druids are distracted by Naralex's nightmare in the Wailing Caverns, the Lich King has quietly established an undead necropolis right on Mulgore and Durotar's doorstep.",
         leads = "Cleanse the Druids of the Fang to awaken Naralex in Wailing Caverns (Levels 17-24), defeat Charlga Razorflank in Razorfen Kraul (Levels 30-40), and destroy Amnennar the Coldbringer in Razorfen Downs (Levels 37-46).",
         related = { "zone:The Barrens", "zone:Mulgore", "zone:Stonetalon Mountains", "zone:Wailing Caverns", "zone:Razorfen Kraul", "zone:Razorfen Downs", "npc:Naralex", "npc:Lord Cobrahn", "npc:Mutanus the Devourer", "npc:Charlga Razorflank", "npc:Amnennar the Coldbringer", "npc:Mordresh Fire Eye", "npc:Mankrik", "npc:Gazlowe" },
+        chapters = {
+            {
+                title = "Chapter I: Crossroads of the Savanna",
+                clues = { "zone:The Barrens", "zone:Mulgore", "zone:Stonetalon Mountains", "npc:Cairne Bloodhoof", "npc:Mankrik", "npc:Gazlowe" },
+                keywords = { "Crossroads", "Barrens", "Mulgore", "Stonetalon", "Mankrik", "Gazlowe", "Cairne", "Gold Road" },
+                hint = "Explore The Barrens, Mulgore, and Stonetalon Mountains, and cross paths with Cairne Bloodhoof, Mankrik, and Gazlowe.",
+                text = "From Cairne Bloodhoof's green mesas in Mulgore to Chief Engineer Gazlowe's neutral port in Ratchet and the timber valleys of Stonetalon Mountains, The Barrens' Gold Road sustains every Horde settlement in Kalimdor. Yet veteran warrior Mankrik's brutal ambush at the hands of raiding Bristleback quilboars warned Crossroads scouts that ancient beasts along the savanna were rallying under unnatural malice.",
+            },
+            {
+                title = "Chapter II: Naralex's Dream & The Druids of the Fang",
+                clues = { "zone:Wailing Caverns", "npc:Naralex", "npc:Lord Cobrahn", "npc:Mutanus the Devourer" },
+                keywords = { "Wailing Caverns", "Naralex", "Cobrahn", "Mutanus", "Druids of the Fang", "Oasis" },
+                hint = "Enter Wailing Caverns beneath Lushwater Oasis and encounter Lord Cobrahn, Mutanus the Devourer, and Naralex.",
+                text = "Seeking to green the parched Barrens via underground steam vents in the Wailing Caverns, druid Naralex linked his slumbering spirit to the Emerald Dream -- only for a sinister nightmare to ensnare him. Warped into scaled fanatics under First Fanglord Cobrahn, Naralex's disciples summoned Mutanus the Devourer from the cavern pools until heroes snapped the dreamer awake.",
+            },
+            {
+                title = "Chapter III: Crone Charlga's Thorn Citadel in Razorfen Kraul",
+                clues = { "zone:Razorfen Kraul", "npc:Charlga Razorflank", "npc:Mankrik" },
+                keywords = { "Razorfen Kraul", "Charlga", "Razorflank", "Agamaggan", "Quilboar", "Death's Head" },
+                hint = "Push south into Razorfen Kraul and confront Crone Charlga Razorflank.",
+                text = "Where Mankrik's vengeance against quilboars began in blood, Horde outriders followed the thorny briar vines born from demigod Agamaggan's death straight into Razorfen Kraul. Presiding atop the southern labyrinth, aged matriarch Charlga Razorflank abandoned ancestral shamanism -- herding her Death's Head tribe into suicidal war through forbidden dark-lightning pacts.",
+            },
+            {
+                title = "Chapter IV: The Lich's Necropolis in Razorfen Downs",
+                clues = { "zone:Razorfen Downs", "npc:Amnennar the Coldbringer", "npc:Mordresh Fire Eye" },
+                keywords = { "Razorfen Downs", "Amnennar", "Coldbringer", "Mordresh", "Lich", "Scourge" },
+                hint = "Breach Razorfen Downs and vanquish Mordresh Fire Eye and the Lich Amnennar the Coldbringer.",
+                text = "Directly adjacent in the frost-rimed burial mound of Razorfen Downs lay the shocking mastermind behind Charlga's arrogance. Surviving the Battle of Mount Hyjal, Scourge Lich Amnennar the Coldbringer and skeletal pyromancer Mordresh Fire Eye had turned sacred quilboar graves into an icy forward necropolis poised directly against Thunder Bluff and Orgrimmar.",
+            },
+        },
     },
 
     -- =====================================================================
@@ -334,6 +754,36 @@ ns.RawLoreTopics = {
         synthesis = "The sudden emergence of Highborne activity across the Shen'Dralas passes (Levels 45-55) is a direct consequence of the crisis inside Dire Maul. As the crystal pylons holding Immol'thar flicker toward collapse, exiled Shen'dralar scholars are desperately reactivating ancient relay sanctums in the mountains between Mulgore and Desolace—risking an arcane detonation unless Prince Tortheldrin and the demon in Dire Maul are dealt with.",
         leads = "Explore the Highborne ruins of Shen'Dralas (Levels 45-55) and Feralas (Levels 40-50), then breach the East, West, and North wings of Dire Maul (Levels 55-60) to confront Prince Tortheldrin.",
         related = { "zone:Shen'Dralas", "zone:Feralas", "zone:Dire Maul", "zone:Desolace", "zone:Mulgore", "zone:Azshara", "npc:Prince Tortheldrin", "npc:Immol'thar", "npc:King Gordok", "npc:Alzzin the Wildshaper", "npc:Archmage Xylem", "npc:Azuregos" },
+        chapters = {
+            {
+                title = "Chapter I: Exiles of the Sundered Well",
+                clues = { "zone:Azshara", "zone:Feralas", "npc:Archmage Xylem", "npc:Azuregos" },
+                keywords = { "Azshara", "Eldarath", "Xylem", "Azuregos", "Feralas", "Well of Eternity", "Highborne" },
+                hint = "Survey the autumn ruins of Azshara (Archmage Xylem & Azuregos) and the rainforests of Feralas.",
+                text = "When Queen Azshara's folly shattered Kalimdor in the Great Sundering and Malfurion outlawed all arcane sorcery, two proud Highborne enclaves refused to surrender their magic: one left ghosts and enchanted ruins across Azshara watched closely by Azuregos and eccentric Archmage Xylem, while a second sealed its towering marble gates inside Feralas's rainforest as Eldre'Thalas.",
+            },
+            {
+                title = "Chapter II: The Failing Pylons of Shen'Dralas",
+                clues = { "zone:Shen'Dralas", "zone:Desolace", "zone:Mulgore", "npc:Magister Vaelen Dawnstrider" },
+                keywords = { "Shen'Dralas", "Vaelen Dawnstrider", "Desolace", "Relay", "Aqueduct" },
+                hint = "Traverse the mountain passes of Shen'Dralas between Desolace and Mulgore, and meet Magister Vaelen Dawnstrider.",
+                text = "Ten thousand years of isolation suddenly cracked open along the rugged highland pass of Shen'Dralas between Mulgore and Desolace. As Magister Vaelen Dawnstrider mapped flickering ley-aqueducts and arcane anomalies bursting out of forgotten Highborne shrines, every energy surge traced southward toward the failing marble vaults of Dire Maul.",
+            },
+            {
+                title = "Chapter III: Ogres, Satyrs & The Athenaeum of Dire Maul",
+                clues = { "zone:Dire Maul", "npc:King Gordok", "npc:Alzzin the Wildshaper", "npc:Lorekeeper Lydros", "item:18249" },
+                keywords = { "Dire Maul", "Gordok", "Alzzin", "Lydros", "Athenaeum", "Crescent Key", "Warpwood" },
+                hint = "Steal the Crescent Key, enter Dire Maul to face Alzzin the Wildshaper and King Gordok, and visit Lorekeeper Lydros.",
+                text = "Unlocked by Pusillin's Crescent Key, fallen Eldre'Thalas had fractured into three desperate zones: Alzzin the Wildshaper's Warpwood satyrs poisoned the eastern conservatory, towering ogre sovereign King Gordok ruled the northern tribute courts, and Lorekeeper Lydros barricaded himself inside the grand Athenaeum guarding ancient Royal Librams.",
+            },
+            {
+                title = "Chapter IV: The Bound Void-Terror & The Mad Prince",
+                clues = { "npc:Immol'thar", "npc:Prince Tortheldrin", "item:18332", "item:18333", "item:18334" },
+                keywords = { "Immol'thar", "Tortheldrin", "Pylon", "Libram", "Rapidity", "Focus", "Protection" },
+                hint = "Overthrow Immol'thar and Prince Tortheldrin in Dire Maul West, and study the Shen'dralar Royal Librams.",
+                text = "Inside Dire Maul West, Lorekeeper Lydros's grim secret explained Shen'Dralas's destabilization. For ten millennia, Prince Tortheldrin had bound the void demon Immol'thar inside crystal pylons to feed his city's addiction -- slaughtering his own Shen'dralar kin when the demon's essence ebbed, and clutching gilded Librams of Rapidity, Focus, and Protection while madness consumed his court.",
+            },
+        },
     },
 
     -- =====================================================================
@@ -356,6 +806,36 @@ ns.RawLoreTopics = {
         synthesis = "Druidic divinations in Desolace reveal why the Gelkis, Magram, Kolkar, Maraudine, and Galak centaur clans have grown increasingly frenzied. Inside the inner grove of Maraudon, Zaetar's restless spirit is being corrupted by Princess Theradras's grief and the taint of the Emerald Nightmare—poisoning the earth elementals of Kalimdor from within.",
         leads = "Navigate the warring centaur territories of Desolace (Levels 30-40) and Thousand Needles (Levels 30-40), then descend into Maraudon (Levels 46-55) to face Princess Theradras and free Zaetar's spirit.",
         related = { "zone:Desolace", "zone:Maraudon", "zone:Thousand Needles", "zone:The Barrens", "npc:Princess Theradras", "npc:Zaetar", "npc:Celebras the Cursed", "npc:Cairne Bloodhoof", "npc:Rexxar" },
+        chapters = {
+            {
+                title = "Chapter I: The Five Warring Khans of the Ash Wastes",
+                clues = { "zone:Desolace", "zone:Thousand Needles", "zone:The Barrens", "npc:Cairne Bloodhoof", "npc:Rexxar" },
+                keywords = { "Centaur", "Gelkis", "Magram", "Kolkar", "Maraudine", "Galak", "Desolace", "Kodo Graveyard" },
+                hint = "Patrol Desolace and Thousand Needles, and gather accounts of the centaur tribes from Cairne Bloodhoof or Rexxar.",
+                text = "Eleven centuries ago, lush fields rolled across central Kalimdor until the five savage centaur clans -- Gelkis, Magram, Kolkar, Maraudine, and Galak -- erupted across Desolace and Thousand Needles. Hunted relentlessly until Cairne Bloodhoof allied his tauren with Thrall and Rexxar, every clan yet revered a mysterious crystal tomb deep in the western gorge.",
+            },
+            {
+                title = "Chapter II: Keeper Marandis & The Corrupted Brother",
+                clues = { "npc:Keeper Marandis", "npc:Celebras the Cursed", "item:17191" },
+                keywords = { "Marandis", "Celebras", "Scepter", "Celebrian", "Vyletongue", "Cenarion" },
+                hint = "Consult Keeper Marandis in Desolace and restore the Scepter of Celebras from Celebras the Cursed.",
+                text = "Tracing barren mineral depletion inward toward the Kodo Graveyard, Cenarion steward Keeper Marandis found why all five tribes were suddenly converging on Maraudon in frenzy. When Zaetar's brother Celebras ventured underground to investigate, satyrs led by Lord Vyletongue corrupted the Keeper -- forcing heroes to redeem Celebras and reforge the Scepter of Celebras.",
+            },
+            {
+                title = "Chapter III: The Crystal Caverns of Maraudon",
+                clues = { "zone:Maraudon", "npc:Celebras the Cursed", "item:17191" },
+                keywords = { "Maraudon", "Orange Crystals", "Purple Crystals", "Earth Song Falls", "Noxxion" },
+                hint = "Unlock the inner waterfall portal inside Maraudon with the Scepter of Celebras.",
+                text = "Armed with Celebras's crystal scepter to step directly into Earth Song Falls, adventurers beheld the surreal beauty concealed beneath Desolace's gray dust. Beneath subterranean waterfalls and glowing amethyst caverns, ancient earth elementals wept stone tears alongside restless centaur spirits guarding their progenitor's mausoleum.",
+            },
+            {
+                title = "Chapter IV: Earth Song Falls & Zaetar's Redemption",
+                clues = { "npc:Princess Theradras", "npc:Zaetar", "zone:Maraudon" },
+                keywords = { "Theradras", "Zaetar", "Stonemother", "Deepholm", "Taint" },
+                hint = "Vanquish Princess Theradras at Earth Song Falls in Maraudon to free Zaetar's mourning spirit.",
+                text = "Within the innermost shrine lay the origin of Desolace's curse: Princess Theradras, elemental daughter of Therazane, had loved Cenarius's immortal son Zaetar and birthed the deformed centaur, who promptly murdered their horrified father. By vanquishing Theradras in her grief-stricken madness, travelers finally freed Zaetar's spirit from eternal torment.",
+            },
+        },
     },
 
     -- =====================================================================
@@ -378,6 +858,36 @@ ns.RawLoreTopics = {
         synthesis = "Expeditions beyond the northern gate of Azshara into Blackmaw Hold (Levels 55-60) have uncovered why the tribe went silent: demonic agents escaping the defeat at Mount Hyjal tunneled into the mountain roots beneath Azshara, corrupting the Blackmaw chieftains' shamanic totems with fel-blood. Left unchecked, the portal rituals inside Blackmaw Hold will link with the demonic remnants in Darkwhisper Gorge on Mount Hyjal, threatening both Nordrassil and Moonglade.",
         leads = "Cleanse the corrupted groves of Ashenvale (Levels 18-30) and Felwood (Levels 48-55), breach Blackmaw Hold in northern Azshara (Levels 55-60), and stand guard at Mount Hyjal (Level 60) and Moonglade.",
         related = { "zone:Azshara", "zone:Blackmaw Hold", "zone:Felwood", "zone:Ashenvale", "zone:Mount Hyjal", "zone:Moonglade", "zone:Teldrassil", "zone:Darkshore", "npc:Chieftain Ursok Blackmaw", "npc:Malfurion Stormrage", "npc:Tyrande Whisperwind", "npc:Archdruid Fandral Staghelm" },
+        chapters = {
+            {
+                title = "Chapter I: Blight of the Skull of Gul'dan",
+                clues = { "zone:Ashenvale", "zone:Felwood", "zone:Darkshore" },
+                keywords = { "Felwood", "Ashenvale", "Darkshore", "Skull of Gul'dan", "Timbermaw", "Deadwood", "Slime" },
+                hint = "Journey from Darkshore and Ashenvale northward into the corrupted groves of Felwood.",
+                text = "When Illidan Stormrage consumed the demonic Skull of Gul'dan during the Third War, its residual corruption withered northern Kalimdor's grandest groves into putrid Felwood. Spreading down into Darkshore's ancient boughs and Ashenvale's Demon Fall Canyon, the blight drove peaceful furbolg clans like the Deadwood and Foulweald into bloodshot frenzy while only the Timbermaw clung to sanity.",
+            },
+            {
+                title = "Chapter II: The Sealed Gates of Blackmaw Hold",
+                clues = { "zone:Azshara", "zone:Blackmaw Hold", "npc:Chieftain Ursok Blackmaw" },
+                keywords = { "Blackmaw Hold", "Ursok", "Azshara", "Furbolg", "Fel-Totems" },
+                hint = "Venture north of Azshara's ridges into Blackmaw Hold and confront Chieftain Ursok Blackmaw.",
+                text = "Hoping to wall out Felwood's toxic tide, Chieftain Ursok ordered the colossal iron-bound timber gates of Blackmaw Hold bolted shut beneath northern Azshara's peaks. Tragically, demon satyrs had already burrowed into the mountain springs below -- poisoning Ursok's shamanic totems from within until the sealed city burned with fel-fire.",
+            },
+            {
+                title = "Chapter III: Divided Boughs of Teldrassil & Moonglade",
+                clues = { "zone:Teldrassil", "zone:Darnassus", "zone:Moonglade", "npc:Tyrande Whisperwind", "npc:Archdruid Fandral Staghelm" },
+                keywords = { "Teldrassil", "Darnassus", "Moonglade", "Tyrande", "Fandral", "Staghelm", "World Tree" },
+                hint = "Visit Teldrassil, Darnassus, and Moonglade, and seek audiences with Tyrande Whisperwind and Archdruid Fandral Staghelm.",
+                text = "Back across the sea atop the young World Tree Teldrassil in Darnassus, Kaldorei leadership tore itself into competing visions: Archdruid Fandral Staghelm had grown Teldrassil without the Aspects' blessing, infuriating High Priestess Tyrande Whisperwind and Nighthaven's druids in Moonglade even as corruption touched Teldrassil's own gnarled roots.",
+            },
+            {
+                title = "Chapter IV: Vigil Over Nordrassil on Mount Hyjal",
+                clues = { "zone:Mount Hyjal", "npc:Malfurion Stormrage", "npc:Warden Anarys Moonbough" },
+                keywords = { "Mount Hyjal", "Nordrassil", "Darkwhisper", "Malfurion", "Anarys", "Moonbough", "Archimonde" },
+                hint = "Ascend Mount Hyjal and report to Malfurion Stormrage and Sentinel Warden Anarys Moonbough.",
+                text = "Ultimately every thread converged atop sacred Mount Hyjal, where ancestral wisps had shattered Archimonde around Nordrassil's colossal trunk. While Malfurion Stormrage guarded the Dream's delicate balance, Warden Anarys Moonbough's Sentinels held Darkwhisper Gorge -- ensuring Blackmaw Hold's demon tunnels never severed Nordrassil's slow rebirth.",
+            },
+        },
     },
 
     -- =====================================================================
@@ -400,6 +910,36 @@ ns.RawLoreTopics = {
         synthesis = "Biological samples gathered from the Gorishi hive in Un'Goro Crater and the Noxious Lair in Tanaris prove that the Silithid are tunneling directly toward Titan ley-conduits like Shaper's Terrace. Behind the Scarab Wall of Silithus, the slumbering Old God C'Thun is using the insectoid hive-mind to weaken the Titanic prison wards holding him beneath Kalimdor.",
         leads = "Purge the Twilight's Hammer from Blackfathom Deeps (Levels 24-32), investigate the Silithid hives in Tanaris (Levels 40-50) and Un'Goro Crater (Levels 48-55), and report to Cenarion Hold in Silithus (Levels 55-60).",
         related = { "zone:Silithus", "zone:Un'Goro Crater", "zone:Tanaris", "zone:Thousand Needles", "zone:Feralas", "zone:Blackfathom Deeps", "zone:Shaper's Terrace", "npc:C'Thun", "npc:Aku'mai", "npc:Twilight Lord Kelris", "npc:Prime Watcher Norgal", "npc:Brann Bronzebeard", "npc:Varok Saurfang" },
+        chapters = {
+            {
+                title = "Chapter I: Herald of the Old Gods in Blackfathom Deeps",
+                clues = { "zone:Blackfathom Deeps", "npc:Aku'mai", "npc:Twilight Lord Kelris" },
+                keywords = { "Blackfathom", "Aku'mai", "Kelris", "Twilight's Hammer", "Zoram", "Hydra" },
+                hint = "Clear Blackfathom Deeps on Ashenvale's Zoram Strand and confront Twilight Lord Kelris and Aku'mai.",
+                text = "Even along northern Kalimdor's sunken Zoram coast inside Blackfathom Deeps, the fanatical Twilight's Hammer preached that ancient dark masters stirred beneath Azeroth. Guarded by Twilight Lord Kelris's waking nightmares, the three-headed hydra Aku'mai feasted upon captives in the flooded Moonshrine as living omen of what slumbered far to the south.",
+            },
+            {
+                title = "Chapter II: Chitinous Hives Across Southern Kalimdor",
+                clues = { "zone:Tanaris", "zone:Thousand Needles", "zone:Feralas", "zone:Un'Goro Crater" },
+                keywords = { "Silithid", "Tanaris", "Noxious Lair", "Gaping Chasm", "Gorishi", "Swarm", "Hive" },
+                hint = "Track spreading silithid hives across Thousand Needles, Tanaris, Feralas, and Un'Goro Crater.",
+                text = "Soon desert sands buckled across southern Kalimdor from Thousand Needles' Splithoof Crag to the Noxious Lair of Tanaris, Feralas's stinging swarms, and the steaming Gorishi tunnels of Un'Goro Crater. Far from mindless insects, Cenarion naturalists noted every swarm followed deliberate subterranean ley geometry.",
+            },
+            {
+                title = "Chapter III: Hive Tunneling Toward Shaper's Terrace",
+                clues = { "zone:Shaper's Terrace", "npc:Prime Watcher Norgal", "npc:Brann Bronzebeard" },
+                keywords = { "Shaper's Terrace", "Norgal", "Brann", "Hive'Zora", "Explorers' League", "Titan Wards" },
+                hint = "Investigate Hive'Zora with Brann Bronzebeard and examine Prime Watcher Norgal's Titan matrix at Shaper's Terrace.",
+                text = "Risking his life inside Silithus's Hive'Zora tunnels while Prime Watcher Norgal fortified Shaper's Terrace atop Un'Goro Crater, High Explorer Brann Bronzebeard uncovered why the insects dug relentlessly toward Titan complexes: the Silithid hive-mind was gnawing straight at the planetary prison wards keeping their dark creator buried.",
+            },
+            {
+                title = "Chapter IV: The Unblinking Eye Behind the Scarab Wall",
+                clues = { "zone:Silithus", "zone:Ruins of Ahn'Qiraj", "zone:Temple of Ahn'Qiraj", "npc:C'Thun", "npc:Varok Saurfang" },
+                keywords = { "Silithus", "C'Thun", "Scarab Wall", "Saurfang", "Ahn'Qiraj", "Qiraji", "Old God" },
+                hint = "Rally at Cenarion Hold in Silithus with Varok Saurfang and descend into Ahn'Qiraj to face C'Thun.",
+                text = "Beneath Cenarion Hold's dusty watchtowers and High Overlord Varok Saurfang's cross-faction war camp in Silithus, the ancient Scarab Wall finally yielded. Inside the cyclopean Ruins and Temple of Ahn'Qiraj coiled C'Thun -- the primordial Old God whose unblinking eye had spun Qiraji armies, Twilight prophets, and silithid swarms into a single apocalyptic waking.",
+            },
+        },
     },
 
     -- =====================================================================
@@ -422,6 +962,36 @@ ns.RawLoreTopics = {
         synthesis = "Though Stormwind and Undercity stand on opposite sides of Azeroth's political divide, the treatises delivered to Garion Wendell and Owen Thadd form two halves of the same fragmented Kirin Tor and Highborne canon. Recovering at least 25 unique volumes unlocks the full tier of Friend of the Library artifacts while filling the capital archives with centuries of lost field research.",
         leads = "Deliver recovered Library Books to Garion Wendell in Stormwind City (49.0, 86.3) for Alliance, or Owen Thadd in Undercity (74.0, 32.5) for Horde. Open the Library Ledger (/cw ledger) to track all missing volumes.",
         related = { "npc:Garion Wendell", "npc:Owen Thadd", "npc:Keeper Bel'dugur", "npc:Librarian Mae Paledust", "item:211779", "relic:FriendOfTheLibrary10", "relic:FriendOfTheLibrary20", "relic:FriendOfTheLibrary25", "zone:Stormwind City", "zone:Undercity", "zone:City of Dalaran", "zone:Ironforge" },
+        chapters = {
+            {
+                title = "Chapter I: Scattered Tomes of a War-Torn World",
+                clues = { "zone:Stormwind City", "zone:Undercity", "npc:Garion Wendell", "npc:Owen Thadd", "item:211779" },
+                keywords = { "Garion Wendell", "Owen Thadd", "Comprehension Charm", "Library Book", "Wizard's Sanctum", "Magic Quarter" },
+                hint = "Visit Garion Wendell in Stormwind City (49.0, 86.3) or Owen Thadd in Undercity (74.0, 32.5), and earn a Comprehension Charm.",
+                text = "When war and plague toppled libraries from Quel'Thalas to Dalaran, priceless treatises vanished onto tavern shelves and ruined wizard towers across Azeroth. Independently in Stormwind's Wizard's Sanctum and Undercity's Magic Quarter, Chief Librarian Garion Wendell and Keeper Owen Thadd launched parallel recovery drives -- bestowing enchanted Comprehension Charms for every rescued Library Book.",
+            },
+            {
+                title = "Chapter II: Insignias of the First Shelf (10 Volumes)",
+                clues = { "zone:Ironforge", "npc:Librarian Mae Paledust", "relic:FriendOfTheLibrary10" },
+                keywords = { "Mae Paledust", "First Shelf", "Scholarly Pendant", "Erudite", "Custodian", "10" },
+                hint = "Check Ironforge's Hall of Explorers (Librarian Mae Paledust) and study the 10-Book Friend of the Library milestone.",
+                text = "Supported by scholarly registrars like Librarian Mae Paledust in Ironforge's Hall of Explorers, the Grand Library Initiative soon grew beyond loose parchments. Adventurers who restored ten unique volumes earned accreditation as a Friend of the Library -- marked by engraved insignias of the First Shelf.",
+            },
+            {
+                title = "Chapter III: Forbidden Manuscripts & The Second Shelf (20 Volumes)",
+                clues = { "zone:City of Dalaran", "npc:Keeper Bel'dugur", "item:6283", "relic:FriendOfTheLibrary20" },
+                keywords = { "Bel'dugur", "Book of Ur", "Second Shelf", "Philanthropist", "Field Researcher", "20" },
+                hint = "Recover forbidden treatises linked to Dalaran and Keeper Bel'dugur (The Book of Ur), and unlock the 20-Book milestone chronicle.",
+                text = "Deeper stacks demanded courage in cursed ruins: Dalaran spell-digests, Highborne field logs, and grim treatises akin to The Book of Ur sought by Undercity's Keeper Bel'dugur. Returning twenty distinct titles proved lifelong patronage, earning signet rings of the Second Shelf.",
+            },
+            {
+                title = "Chapter IV: Panoply of the Grand Archivist (25 Volumes)",
+                clues = { "relic:FriendOfTheLibrary25", "npc:Garion Wendell", "npc:Owen Thadd" },
+                keywords = { "25", "Panoply", "Elucidation", "Truthseeker", "Grand Archivist", "Night Light" },
+                hint = "Deliver 25 unique Library Books in the Ledger (/cw ledger) and review the Panoply of the Grand Archivist chronicle.",
+                text = "With twenty-five rare folios bound back onto the capital shelves, Garion Wendell and Owen Thadd quietly assembled an almost complete cross-faction Kirin Tor and Highborne canon -- awarding peak patrons the Panoply of the Grand Archivist while ensuring centuries of Azerothian memory endure.",
+            },
+        },
     },
 
     -- =====================================================================
@@ -444,6 +1014,36 @@ ns.RawLoreTopics = {
         synthesis = "Observations compiled across Moonglade, Nordrassil, and Maraudon prove these seemingly unrelated tragedies share a single planar root. Just as the Emerald Nightmare hijacked Naralex's mind in the Wailing Caverns and entangled Zaetar's mourning spirit inside Maraudon, the dark mist inside the Dream uses grief, hubris, and blood magic as footholds to bleed into waking Azeroth--forcing Cenarion Circle dreamwatchers and Warden Anarys Moonbough to watch every Great Tree portal.",
         leads = "Wake Naralex in Wailing Caverns (Levels 17-24), defeat the Shade of Eranikus in the Temple of Atal'Hakkar (Levels 50-60), and consult Cenarion elders across Moonglade and Mount Hyjal.",
         related = { "zone:Wailing Caverns", "zone:Temple of Atal'Hakkar", "zone:Moonglade", "zone:Mount Hyjal", "zone:Feralas", "npc:Naralex", "npc:Lord Cobrahn", "npc:Mutanus the Devourer", "npc:Shade of Eranikus", "npc:Malfurion Stormrage", "npc:Zaetar", "npc:Warden Anarys Moonbough" },
+        chapters = {
+            {
+                title = "Chapter I: The Verdant Blueprint & The Sleeping Archdruid",
+                clues = { "zone:Moonglade", "npc:Malfurion Stormrage" },
+                keywords = { "Moonglade", "Malfurion", "Ysera", "Emerald Dream", "Remulos", "Nighthaven" },
+                hint = "Walk beneath Moonglade's moonlit boughs and uncover Malfurion Stormrage's vigil in the Emerald Dream.",
+                text = "Shaped by the Titans as Azeroth's unspoiled emerald blueprint and entrusted to Ysera the Dreamer, the Emerald Dream bound generations of Kaldorei druids in eternal stewardship. Yet even while Archdruid Malfurion Stormrage navigated its green horizons from Moonglade, a cold crimson mist began bleeding out of the Dream's deepest rift.",
+            },
+            {
+                title = "Chapter II: Serpent Nightmare in the Wailing Caverns",
+                clues = { "zone:Wailing Caverns", "npc:Naralex", "npc:Lord Cobrahn", "npc:Mutanus the Devourer" },
+                keywords = { "Naralex", "Cobrahn", "Mutanus", "Wailing Caverns", "Nightmare", "Dream" },
+                hint = "Descend into the Wailing Caverns in The Barrens and wake Naralex by defeating Lord Cobrahn and Mutanus the Devourer.",
+                text = "Calling down the Dream to bloom above the Barrens' steam caves, druid Naralex struck that drifting miasma head-on. Before his disciples could sever the trance, First Fanglord Cobrahn's mind warped into serpentine madness and Mutanus the Devourer materialized straight from Naralex's fevered sleep.",
+            },
+            {
+                title = "Chapter III: The Tormented Consort in Atal'Hakkar",
+                clues = { "zone:Temple of Atal'Hakkar", "npc:Shade of Eranikus" },
+                keywords = { "Eranikus", "Shade of Eranikus", "Atal'Hakkar", "Itharius", "Consort", "Swamp" },
+                hint = "Enter the drowned Temple of Atal'Hakkar in Swamp of Sorrows and confront the Shade of Eranikus.",
+                text = "Far across the ocean in the sunken Temple of Atal'Hakkar, Ysera's own proud consort Eranikus fared no better while standing watch over Hakkar's priests. Assailed simultaneously by Atal'ai blood-rituals below and Nightmare tendrils from within, the noble green dragon fragmented into the maddened Shade of Eranikus.",
+            },
+            {
+                title = "Chapter IV: Guarding the Great Trees of Kalimdor",
+                clues = { "zone:Mount Hyjal", "zone:Feralas", "npc:Zaetar", "npc:Warden Anarys Moonbough" },
+                keywords = { "Great Tree", "Nordrassil", "Mount Hyjal", "Feralas", "Zaetar", "Anarys", "Dream Portal" },
+                hint = "Stand watch at Mount Hyjal and Feralas, record Warden Anarys Moonbough, and free Zaetar's spirit.",
+                text = "Tracing Nightmare contamination beside the Great Trees of Feralas, through Zaetar's sorrow-bound shrine in Desolace, and up toward Nordrassil on Mount Hyjal, Cenarion dreamwatchers and Warden Anarys Moonbough mounted ceaseless watch -- defending the thin veil between sleeping Dream and waking Azeroth.",
+            },
+        },
     },
 
     -- =====================================================================
@@ -466,6 +1066,36 @@ ns.RawLoreTopics = {
         synthesis = "Corrupted by parricide and claimed by Kel'Thuzad as leader of Naxxramas's Four Horsemen, Alexandros Mograine now stalks the Military Quarter wielding the whispering Corrupted Ashbringer. Only by carrying that cursed sword directly back into the Cathedral of the Scarlet Monastery can a fearless champion break the veil of lies surrounding Renault Mograine and free High Inquisitor Fairbanks's buried testimony--while exiled heroes like Tirion Fordring and Eitrigg prepare to reforge the Silver Hand itself.",
         leads = "Uncover Fairbanks's hidden tomb in Scarlet Monastery (Levels 32-45), consult Tirion Fordring and Leonid Barthalomew in Eastern Plaguelands, and storm Naxxramas (Level 60 Raid).",
         related = { "zone:Naxxramas", "zone:Scarlet Monastery", "zone:Stratholme", "zone:Eastern Plaguelands", "zone:Western Plaguelands", "zone:Ironforge", "npc:Highlord Mograine", "npc:Scarlet Commander Mograine", "npc:High Inquisitor Fairbanks", "npc:Grand Crusader Dathrohan", "npc:Tirion Fordring", "npc:Taelan Fordring", "npc:King Magni Bronzebeard", "npc:Kel'Thuzad", "npc:Sapphiron", "npc:Leonid Barthalomew the Revered", "npc:Eitrigg", "item:22691" },
+        chapters = {
+            {
+                title = "Chapter I: The Dark Crystal & The Great Forge of Ironforge",
+                clues = { "zone:Ironforge", "npc:King Magni Bronzebeard", "npc:Highlord Mograine" },
+                keywords = { "Magni", "Great Forge", "Dark Crystal", "Blackrock", "Ironforge", "Alexandros" },
+                hint = "Visit Ironforge and collect the chronicles of King Magni Bronzebeard and Highlord Mograine.",
+                text = "Seized from an orc warlock inside Blackrock Spire during the Second War, a shadowed crystal transformed into blinding Light under Alexandros Mograine's faith. Grieving his daughter's loss, King Magni Bronzebeard himself stoked Ironforge's Great Forge -- hammering his finest grief and steel into the runeblade that earned Alexandros the name Ashbringer.",
+            },
+            {
+                title = "Chapter II: Betrayal in Stratholme & The Buried Witness",
+                clues = { "zone:Scarlet Monastery", "zone:Stratholme", "npc:Scarlet Commander Mograine", "npc:High Inquisitor Fairbanks", "npc:Grand Crusader Dathrohan" },
+                keywords = { "Fairbanks", "Renault", "Mograine", "Dathrohan", "Stratholme", "Scarlet Monastery", "Betrayal" },
+                hint = "Breach Scarlet Monastery and Stratholme, and gather clues from High Inquisitor Fairbanks, Renault Mograine, and Saidan Dathrohan.",
+                text = "Terrified by the blade's unmatched power, Grand Crusader Dathrohan -- covertly possessed by the dreadlord Balnazzar -- poisoned eldest son Renault Mograine's envy. Lured into a Scourge ambush inside Stratholme, Alexandros was slain with his own sword by Renault's hand, while lone witness High Inquisitor Fairbanks was entombed alive behind the Scarlet Cathedral walls.",
+            },
+            {
+                title = "Chapter III: Blood-Brothers & The Redemption of Tirion Fordring",
+                clues = { "zone:Eastern Plaguelands", "zone:Western Plaguelands", "npc:Tirion Fordring", "npc:Taelan Fordring", "npc:Eitrigg", "npc:Leonid Barthalomew the Revered" },
+                keywords = { "Tirion", "Taelan", "Eitrigg", "Leonid", "Mardenholde", "In Dreams", "Honor" },
+                hint = "Follow Tirion Fordring's hermitage along Thondroril River, record Eitrigg and Taelan Fordring, and meet Leonid Barthalomew.",
+                text = "While the corrupted Scarlet Crusade devoured itself, exiled paladin Tirion Fordring -- once stripped of rank for defending his blood-brother Eitrigg -- watched his own son Highlord Taelan die trying to break free of Crimson fanaticism. Reclaiming his lost vows beside Light's Hope scholar Leonid Barthalomew, Tirion swore to restore the true Order of the Silver Hand.",
+            },
+            {
+                title = "Chapter IV: The Four Horsemen of Naxxramas & The Corrupted Blade",
+                clues = { "zone:Naxxramas", "npc:Highlord Mograine", "npc:Kel'Thuzad", "npc:Sapphiron", "item:22691" },
+                keywords = { "Naxxramas", "Four Horsemen", "Kel'Thuzad", "Sapphiron", "Corrupted Ashbringer", "Military Quarter" },
+                hint = "Breach Naxxramas above Stratholme to defeat Sapphiron and Kel'Thuzad, and examine the Corrupted Ashbringer.",
+                text = "Raised by Archlich Kel'Thuzad to lead the dread Four Horsemen inside floating Naxxramas beyond Sapphiron's icy perch, Highlord Mograine yet whispered through the Corrupted Ashbringer. Carried back into the Scarlet Monastery Cathedral, the blackened blade broke Balnazzar's lie at last -- revealing that Darion Mograine lived to redeem his father.",
+            },
+        },
     },
 
     -- =====================================================================
@@ -488,6 +1118,36 @@ ns.RawLoreTopics = {
         synthesis = "Cross-continental chronologies compiled alongside the Bronze dragon Chromie in Western Plaguelands confirm the other four flights are stretched thin countering the Black brood's schemes. With Azuregos dodging greedy spellcasters in Azshara, Sapphiron enslaved into undead frost wyrmhood in Naxxramas, and Eranikus trapped in the Sunken Temple, mortal champions armed with the Seal of Ascension and Drakefire Amulet have become the decisive balance between draconic order and chromatic ruin.",
         leads = "Earn the Seal of Ascension for Upper Blackrock Spire (Levels 58-60), expose Onyxia via the Drakefire Amulet chain into Onyxia's Lair (Raid), and ascend into Blackwing Lair (Raid).",
         related = { "zone:Blackwing Lair", "zone:Onyxia's Lair", "zone:Upper Blackrock Spire", "zone:Dustwallow Marsh", "zone:Burning Steppes", "zone:Azshara", "npc:Nefarian", "npc:Onyxia", "npc:Lady Katrana Prestor", "npc:Vaelastrasz the Corrupt", "npc:Broodlord Lashlayer", "npc:General Drakkisath", "npc:Azuregos", "npc:Shade of Eranikus", "npc:Chromie", "npc:Sapphiron", "item:16309", "item:12344" },
+        chapters = {
+            {
+                title = "Chapter I: The Lady Prestor Deception in Stormwind",
+                clues = { "zone:Dustwallow Marsh", "zone:Onyxia's Lair", "npc:Lady Katrana Prestor", "npc:Onyxia", "item:16309" },
+                keywords = { "Onyxia", "Prestor", "Drakefire Amulet", "Wyrmbog", "Dustwallow", "Broodmother" },
+                hint = "Trace Lady Katrana Prestor across Dustwallow Marsh, forge the Drakefire Amulet, and enter Onyxia's Lair.",
+                text = "While mortals revered distant legends of the Dragon Aspects, Deathwing's cunning daughter Onyxia walked Stormwind Keep itself as royal advisor Lady Katrana Prestor. Ruling both regency politics by day and the ash-choked Wyrmbog caves of Onyxia's Lair by night, she yielded entry only to champions hardened enough to bear the Drakefire Amulet.",
+            },
+            {
+                title = "Chapter II: The Seal of Ascension & Upper Blackrock Spire",
+                clues = { "zone:Burning Steppes", "zone:Upper Blackrock Spire", "npc:General Drakkisath", "item:12344" },
+                keywords = { "Seal of Ascension", "Drakkisath", "Upper Blackrock Spire", "Vaelan", "Emberstrife" },
+                hint = "Temper the Seal of Ascension, climb Upper Blackrock Spire in Burning Steppes, and face General Drakkisath.",
+                text = "High in the Burning Steppes, Onyxia's elder brother Nefarian masqueraded as Lord Victor Nefarius atop Blackrock Spire. Commanding the Dark Horde through General Drakkisath behind heavy doors opened only by the Seal of Ascension, Nefarian used black drakonids as gatekeepers to his sky-high pinnacle.",
+            },
+            {
+                title = "Chapter III: Chromatic Horrors of Blackwing Lair",
+                clues = { "zone:Blackwing Lair", "npc:Nefarian", "npc:Vaelastrasz the Corrupt", "npc:Broodlord Lashlayer" },
+                keywords = { "Blackwing Lair", "Chromatic", "Nefarian", "Vaelastrasz", "Lashlayer", "Razorgore", "Chromaggus" },
+                hint = "Enter Blackwing Lair above Blackrock Spire to encounter Vaelastrasz the Corrupt, Broodlord Lashlayer, and Nefarian.",
+                text = "Inside the alchemy laboratories of Blackwing Lair, Deathwing's son pursued an unnatural obsession: splicing blood from all five dragonflights into monstrous Chromatic creations. Enforcing brutal hatcheries under Broodlord Lashlayer and bending noble red dragon Vaelastrasz into agonizing shadow-slavery, Nefarian plotted total draconic dominion.",
+            },
+            {
+                title = "Chapter IV: Guardians of Time, Magic, Dream, and Ice",
+                clues = { "zone:Azshara", "npc:Azuregos", "npc:Shade of Eranikus", "npc:Chromie", "npc:Sapphiron" },
+                keywords = { "Azuregos", "Eranikus", "Chromie", "Sapphiron", "Blue Flight", "Bronze", "Green" },
+                hint = "Track surviving dragons across Azeroth: Azuregos in Azshara, Chromie in Andorhal, Eranikus in Atal'Hakkar, and Sapphiron.",
+                text = "Across every corner of Azeroth, the remaining Flights fought battles of attrition: Bronze agent Chromie mended temporal cracks in Andorhal, Blue keeper Azuregos guarded Highborne shards in Azshara while Sapphiron fell into frost wyrm undeath, and Eranikus battled nightmare -- leaving mortal heroes as the decisive champions of the Aspects' concordat.",
+            },
+        },
     },
 
     -- =====================================================================
@@ -510,6 +1170,36 @@ ns.RawLoreTopics = {
         synthesis = "Engineering audits from Dun Morogh, the Barrens, and Stranglethorn reveal constant friction between Steamwheedle port authorities and the reckless Venture Company deforestation crews tearing through Stonetalon Mountains and Stranglethorn jungles. Yet whether repairing Orgrimmar's aqueducts, sponsoring rocket tests on the Shimmering Flats, or buying salvages off The Drowned City, goblin gold flows smoothly wherever Alliance and Horde dare not send their own fleets.",
         leads = "Storm irradiated Gnomeregan (Levels 29-38) to confront Mekgineer Thermaplugg, and inspect Steamwheedle trade hubs in Ratchet (The Barrens) and Booty Bay (Stranglethorn Vale).",
         related = { "zone:Gnomeregan", "zone:Dun Morogh", "zone:Ironforge", "zone:The Barrens", "zone:Stranglethorn Vale", "zone:Tanaris", "zone:Stonetalon Mountains", "npc:High Tinker Mekkatorque", "npc:Mekgineer Thermaplugg", "npc:Gazlowe", "npc:Baron Revilgaz" },
+        chapters = {
+            {
+                title = "Chapter I: Thermaplugg's Radiation Betrayal",
+                clues = { "zone:Dun Morogh", "zone:Gnomeregan", "npc:High Tinker Mekkatorque", "npc:Mekgineer Thermaplugg" },
+                keywords = { "Gnomeregan", "Thermaplugg", "Radiation", "Trogg", "Leper", "Dun Morogh" },
+                hint = "Explore Dun Morogh and Gnomeregan to log the rivalry between High Tinker Mekkatorque and Mekgineer Thermaplugg.",
+                text = "When burrowing troggs shattered Gnomeregan's subterranean vaults during the Third War, jealous Chief Advisor Sicco Thermaplugg convinced elected High Tinker Gelbin Mekkatorque to open the city's radiation vents. Deliberately sabotaging containment seals to kill four-fifths of his own people, Thermaplugg claimed the glowing ruins atop a towering mechano-tank.",
+            },
+            {
+                title = "Chapter II: Exiles in Tinker Town",
+                clues = { "zone:Ironforge", "npc:High Tinker Mekkatorque" },
+                keywords = { "Tinker Town", "Ironforge", "Mekkatorque", "Exiles", "Clockwork", "Gnome" },
+                hint = "Visit Tinker Town in Ironforge and speak with High Tinker Mekkatorque.",
+                text = "Sheltered inside Ironforge's bustling Tinker Town thanks to King Magni's hospitality, High Tinker Mekkatorque dedicated every gear and spark of his displaced inventors to two goals: building mechanized countermeasures to retake Gnomeregan, and rivaling goblin engineering across Azeroth's postwar markets.",
+            },
+            {
+                title = "Chapter III: Gazlowe's Aqueducts & The Port of Ratchet",
+                clues = { "zone:The Barrens", "zone:Stonetalon Mountains", "npc:Gazlowe" },
+                keywords = { "Gazlowe", "Ratchet", "Venture Co", "Stonetalon", "Aqueduct", "Shredder" },
+                hint = "Visit Ratchet in The Barrens (Chief Engineer Gazlowe) and confront Venture Company crews in Stonetalon Mountains.",
+                text = "Across the Great Sea, goblin genius took a strictly mercantile turn. After designing Orgrimmar's subterranean water grids for Thrall, Chief Engineer Gazlowe turned Ratchet into a booming neutral port -- fending off both Southsea corsairs and ruthless Venture Company shredders clear-cutting Stonetalon Mountains.",
+            },
+            {
+                title = "Chapter IV: Baron Revilgaz & The Freeports of Steamwheedle",
+                clues = { "zone:Stranglethorn Vale", "zone:Tanaris", "npc:Baron Revilgaz" },
+                keywords = { "Revilgaz", "Booty Bay", "Gadgetzan", "Steamwheedle", "Bloodsail", "Tanaris" },
+                hint = "Visit Booty Bay (Baron Revilgaz) in Stranglethorn Vale and Gadgetzan in Tanaris.",
+                text = "From Booty Bay's plank balconies under Baron Revilgaz to the desert marketplace of Gadgetzan in Tanaris, the Steamwheedle Cartel proved neutrality beats ideology for profit. Balancing Bloodsail pirate fleets, Tanaris desert racers, and Stranglethorn salvage contracts, goblin trade bars bind Alliance and Horde shipping lanes alike.",
+            },
+        },
     },
 
     -- =====================================================================
@@ -532,6 +1222,36 @@ ns.RawLoreTopics = {
         synthesis = "No elemental war remains confined to a single zone. Because Ragnaros once betrayed and shattered Prince Thunderaan of Skywall, sealing the Windseeker's essence inside Garr and Baron Geddon within the Molten Core, defeating Firelands tyranny requires tempering Aqual Quintessence for Duke Hydraxis of Neptulon's Tide while guarding Zephras Isle's storm shrines against Al'Akir's tempests.",
         leads = "Serve Duke Hydraxis off southeastern Azshara to craft Aqual Quintessence, breach Molten Core (Level 60 Raid), purge Maraudon (Levels 46-55), and study Zephras Isle (Levels 1-12).",
         related = { "zone:Molten Core", "zone:Blackrock Depths", "zone:Burning Steppes", "zone:Azshara", "zone:Maraudon", "zone:Silithus", "zone:Zephras Isle", "npc:Ragnaros", "npc:Majordomo Executus", "npc:Ambassador Flamelash", "npc:Duke Hydraxis", "npc:Princess Theradras", "npc:Vaelis Windstrider", "npc:Stormcaller Kaelen", "npc:Archivist Taelis Windwatcher", "item:19019", "item:17182", "item:17333" },
+        chapters = {
+            {
+                title = "Chapter I: Deepholm's Daughter & Skywall's Rifts",
+                clues = { "zone:Maraudon", "zone:Zephras Isle", "npc:Princess Theradras", "npc:Vaelis Windstrider", "npc:Stormcaller Kaelen", "npc:Archivist Taelis Windwatcher" },
+                keywords = { "Deepholm", "Therazane", "Theradras", "Skywall", "Al'Akir", "Zephras", "Taelis", "Kaelen" },
+                hint = "Witness earth's corruption in Maraudon (Princess Theradras) and Skywall's storms across Zephras Isle.",
+                text = "Imprisoned across four pocket planes by the Titans, the ancient Elemental Lords continuously test mortal weak points. Across Kalimdor, Therazane's grieving daughter Princess Theradras blighted Desolace from Maraudon's deep earth springs, while out on the Great Sea Al'Akir's winds blew directly through Zephras Isle's rifts -- studied by Archivist Taelis alongside Vaelis Windstrider and Stormcaller Kaelen.",
+            },
+            {
+                title = "Chapter II: Emissary of Neptulon's Tide",
+                clues = { "zone:Azshara", "npc:Duke Hydraxis", "item:17333" },
+                keywords = { "Hydraxis", "Neptulon", "Aqual Quintessence", "Azshara", "Hydraxian", "Waterlords" },
+                hint = "Seek out Duke Hydraxis on his island off southeastern Azshara and earn Aqual Quintessence.",
+                text = "To counter the Firelord's blazing invasion beneath Blackrock Mountain, Neptulon the Tidehunter dispatched Duke Hydraxis onto a rocky islet off Azshara's southeastern reef. Forging alliances with heroes willing to hunt lesser firelords across Azeroth, Hydraxis distilled sacred Aqual Quintessence -- the sole water capable of snuffing Molten Core's ward runes.",
+            },
+            {
+                title = "Chapter III: Extinguish the Runes of the Molten Core",
+                clues = { "zone:Blackrock Depths", "zone:Burning Steppes", "zone:Molten Core", "npc:Ambassador Flamelash", "npc:Majordomo Executus" },
+                keywords = { "Flamelash", "Executus", "Flamewaker", "Molten Core", "Runes", "Shadowforge" },
+                hint = "Cross Blackrock Depths (Ambassador Flamelash) into Molten Core and defeat Majordomo Executus's guard.",
+                text = "Watching over the Dark Iron throne from Ambassador Flamelash's burning altar in Blackrock Depths, Ragnaros's Flamewakers guarded the volcanic breach into Molten Core. Dousing seven elemental runes one by one with Hydraxis's phial shattered Majordomo Executus's defenses -- forcing the terrified regent to wake his master prematurely.",
+            },
+            {
+                title = "Chapter IV: The Firelord's Hammer & The Windseeker's Blade",
+                clues = { "zone:Silithus", "npc:Ragnaros", "item:17182", "item:19019" },
+                keywords = { "Sulfuras", "Thunderfury", "Thunderaan", "Ragnaros", "Windseeker", "Elementium", "Silithus" },
+                hint = "Confront Ragnaros the Firelord in Molten Core and uncover the legends of Sulfuras and Thunderfury in Silithus.",
+                text = "From the molten whirlpool rose Ragnaros the Firelord wielding Sulfuras, Hand of Ragnaros -- yet his arrogance masked an older elemental betrayal. Bearing the severed Bindings of the Windseeker back to Highlord Demitrian in Silithus allowed champions to free Prince Thunderaan of Skywall and claim the living storm-blade Thunderfury.",
+            },
+        },
     },
 
     -- =====================================================================
@@ -554,5 +1274,35 @@ ns.RawLoreTopics = {
         synthesis = "Forging the Scepter demands more than martial strength: a champion must survive Nefarian's five-hour draconic gauntlet in Blackwing Lair for the Red Shard, outwit Azuregos's arcane minnow riddles off Azshara's reefs for the Blue Shard, and redeem the maddened Shade of Eranikus beneath Moonglade for the Green Shard. Only when the Scarab Gong strikes beneath unified banners can mortals breach both the Ruins and Temple of Ahn'Qiraj to face C'Thun.",
         leads = "Rally at Cenarion Hold in Silithus (Levels 55-60), trace the Scepter Shards across Blackwing Lair, Azshara, and Moonglade, and conquer the Ruins and Temple of Ahn'Qiraj (Raids).",
         related = { "zone:Silithus", "zone:Ruins of Ahn'Qiraj", "zone:Temple of Ahn'Qiraj", "zone:Blackwing Lair", "zone:Temple of Atal'Hakkar", "npc:C'Thun", "npc:Ossirian the Unscarred", "npc:Emperor Vek'lor", "npc:Archdruid Fandral Staghelm", "npc:Varok Saurfang", "npc:Azuregos", "npc:Shade of Eranikus", "npc:Nefarian", "npc:Vaelastrasz the Corrupt", "item:21175" },
+        chapters = {
+            {
+                title = "Chapter I: The Might of Kalimdor & The Scarab Wall",
+                clues = { "zone:Silithus", "npc:Varok Saurfang", "npc:Archdruid Fandral Staghelm" },
+                keywords = { "Might of Kalimdor", "Saurfang", "Fandral", "Valstann", "War Effort", "Cenarion Hold", "Scarab Wall" },
+                hint = "Report to Silithus alongside High Overlord Varok Saurfang and investigate Archdruid Fandral Staghelm's history.",
+                text = "A thousand years before the Scarab Gong rang again, grieving Archdruid Fandral Staghelm shattered the Bronze key over Silithus after Qiraji warriors tore his son Valstann apart. When fresh swarms overwhelmed Cenarion Hold, Alliance and Horde logistics trains forged the Might of Kalimdor beneath veteran supreme commander High Overlord Varok Saurfang.",
+            },
+            {
+                title = "Chapter II: The Three Dragonflight Scepter Shards",
+                clues = { "zone:Blackwing Lair", "zone:Temple of Atal'Hakkar", "npc:Vaelastrasz the Corrupt", "npc:Nefarian", "npc:Azuregos", "npc:Shade of Eranikus" },
+                keywords = { "Red Shard", "Blue Shard", "Green Shard", "Anachronos", "Minnow", "Draconic for Dummies" },
+                hint = "Recover the three Scepter Shards across Blackwing Lair (Vaelastrasz & Nefarian), Azshara (Azuregos), and Eranikus's redemption.",
+                text = "To persuade Bronze heir Anachronos in Tanaris, champions crossed the world for three dragonshards: breaking Nefarian's timed corruption of Vaelastrasz in Blackwing Lair for the Red Shard, deciphering Azuregos's Azsharan minnow-book puzzles for the Blue Shard, and redeeming Ysera's tormented Shade of Eranikus above Moonglade's waters for the Green Shard.",
+            },
+            {
+                title = "Chapter III: Sounding the Gong & The Ruins of Ahn'Qiraj",
+                clues = { "item:21175", "zone:Ruins of Ahn'Qiraj", "npc:Ossirian the Unscarred" },
+                keywords = { "Scepter of the Shifting Sands", "Scarab Gong", "Ruins of Ahn'Qiraj", "Ossirian", "Rajaxx", "Anubisath" },
+                hint = "Reforge The Scepter of the Shifting Sands, strike the Scarab Gong, and conquer Ossirian the Unscarred in Ruins of Ahn'Qiraj.",
+                text = "When The Scepter of the Shifting Sands struck the Scarab Gong amidst thunder and ten-hour war across Silithus, the stone gates parted at last. Charging past Kurinnaxx and General Rajaxx into the outer Ruins of Ahn'Qiraj, Azeroth's armies shattered the elemental obelisks empowering Anubisath war-giant Ossirian the Unscarred.",
+            },
+            {
+                title = "Chapter IV: The Twin Emperors & The Fall of C'Thun",
+                clues = { "zone:Temple of Ahn'Qiraj", "npc:Emperor Vek'lor", "npc:C'Thun" },
+                keywords = { "Temple of Ahn'Qiraj", "Twin Emperors", "Vek'lor", "Vek'nilash", "Skeram", "C'Thun" },
+                hint = "Descend into the Temple of Ahn'Qiraj past the Twin Emperors Vek'lor & Vek'nilash to vanquish C'Thun.",
+                text = "Beyond Prophet Skeram and the insectoid brood-chambers of the Temple of Ahn'Qiraj, Twin Emperors Vek'lor and Vek'nilash fought in seamless arcane-and-steel harmony atop the final threshold. Only once the Emperors fell did heroes look directly into C'Thun's abyssal eye -- extinguishing the Old God conspiracy beneath southern Kalimdor.",
+            },
+        },
     },
 }

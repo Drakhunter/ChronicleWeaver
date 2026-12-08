@@ -818,6 +818,29 @@ function ns.ExportEntryToMarkdown(entryKey)
         table.insert(lines, "## Chronicle")
         table.insert(lines, ns.StripWoWEscapes(entry.story))
     end
+    if entry.category == "Dossier" and type(entry.chapters) == "table" then
+        for _, ch in ipairs(entry.chapters) do
+            table.insert(lines, "")
+            table.insert(lines, "### " .. ns.StripWoWEscapes(ch.title or "Chapter"))
+            if ch.text and ch.text ~= "" then
+                table.insert(lines, ns.StripWoWEscapes(ch.text))
+            end
+            if type(ch.clues) == "table" and #ch.clues > 0 then
+                local pieceNames = {}
+                for _, pKey in ipairs(ch.clues) do
+                    local pEntry = ns.LoreByKey and ns.LoreByKey[pKey]
+                    table.insert(pieceNames, (pEntry and (pEntry.title or pKey)) or pKey)
+                end
+                table.insert(lines, "")
+                table.insert(lines, "- **Puzzle Pieces:** " .. table.concat(pieceNames, ", "))
+            end
+        end
+    end
+    if entry.category == "Dossier" and entry.synthesis and entry.synthesis ~= "" then
+        table.insert(lines, "")
+        table.insert(lines, "### Archivist's Synthesis")
+        table.insert(lines, ns.StripWoWEscapes(entry.synthesis))
+    end
     local note = ns.db and ns.db.notes and ns.db.notes[entry.key]
     if note and note ~= "" then
         table.insert(lines, "")
