@@ -211,8 +211,12 @@ ns.RegisterEvent("QUEST_COMPLETE", ns.HarvestActiveQuestComplete)
 -- -------------------------------------------------------------------------
 -- 2. Auto-Heal Duplicate Quest Descriptions & Active Quest Log Scanner
 -- -------------------------------------------------------------------------
-function ns.SanitizeDuplicateQuests()
-    if not ns.db or type(ns.db.quests) ~= "table" then return end
+local duplicateQuestsSanitized = false
+
+function ns.SanitizeDuplicateQuests(force)
+    if not ns.db or type(ns.db.quests) ~= "table" then return false end
+    if duplicateQuestsSanitized and not force then return false end
+    duplicateQuestsSanitized = true
 
     local descCounts = {}
     local objCounts = {}
@@ -227,7 +231,7 @@ function ns.SanitizeDuplicateQuests()
         end
     end
 
-    local anyModified = false
+    local modifiedQueue = {}
     for qKey, rec in pairs(ns.db.quests) do
         if type(rec) == "table" then
             local modified = false
@@ -240,14 +244,41 @@ function ns.SanitizeDuplicateQuests()
                 modified = true
             end
             if modified then
-                anyModified = true
-                if ns.RegisterSavedQuestInCodex then
-                    ns.RegisterSavedQuestInCodex(qKey, rec)
-                end
+                modifiedQueue[#modifiedQueue + 1] = { key = qKey, rec = rec }
             end
         end
     end
-    return anyModified
+
+    local count = #modifiedQueue
+    if count == 0 then return false end
+
+    if count <= 10 or not (C_Timer and C_Timer.After) then
+        for i = 1, count do
+            local item = modifiedQueue[i]
+            if ns.RegisterSavedQuestInCodex then
+                ns.RegisterSavedQuestInCodex(item.key, item.rec)
+            end
+        end
+    else
+        local idx = 1
+        local function StepSanitize()
+            local limit = math.min(count, idx + 9)
+            for i = idx, limit do
+                local item = modifiedQueue[i]
+                if ns.RegisterSavedQuestInCodex then
+                    ns.RegisterSavedQuestInCodex(item.key, item.rec)
+                end
+            end
+            idx = limit + 1
+            if idx <= count then
+                C_Timer.After(0, StepSanitize)
+            elseif ns.ScheduleLoreWebRebuild then
+                ns.ScheduleLoreWebRebuild(0.5)
+            end
+        end
+        C_Timer.After(0, StepSanitize)
+    end
+    return true
 end
 
 function ns.ScanActiveQuestLog(isManual)
