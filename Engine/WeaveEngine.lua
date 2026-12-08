@@ -26,15 +26,30 @@ local function MakeCaseInsensitivePattern(pattern)
     return p
 end
 
-local function EntryMatchesDossierZones(dossierZones, entryZone)
-    if not dossierZones or #dossierZones == 0 then return true end
-    if not entryZone or entryZone == "" or entryZone == "Unknown" or entryZone == "Azeroth" then
+local function GetDossierZonesLower(dossier)
+    if dossier._zonesLower then
+        return dossier._zonesLower
+    end
+    local lowerList = {}
+    if dossier.zones then
+        for _, z in ipairs(dossier.zones) do
+            if type(z) == "string" and z ~= "" then
+                lowerList[#lowerList + 1] = z:lower()
+            end
+        end
+    end
+    dossier._zonesLower = lowerList
+    return lowerList
+end
+
+local function EntryMatchesDossierZones(dossierZonesLower, entryZoneLower)
+    if not dossierZonesLower or #dossierZonesLower == 0 then return true end
+    if not entryZoneLower or entryZoneLower == "" or entryZoneLower == "unknown" or entryZoneLower == "azeroth" then
         return true
     end
-    local lEntryZone = entryZone:lower()
-    for _, z in ipairs(dossierZones) do
-        local lz = z:lower()
-        if lEntryZone == lz or lEntryZone:find(lz, 1, true) or lz:find(lEntryZone, 1, true) then
+    for i = 1, #dossierZonesLower do
+        local lz = dossierZonesLower[i]
+        if entryZoneLower == lz or entryZoneLower:find(lz, 1, true) or lz:find(entryZoneLower, 1, true) then
             return true
         end
     end
@@ -64,6 +79,7 @@ local function BuildWeavableCandidates()
                         local pat = MakeCaseInsensitivePattern(val)
                         table.insert(list, {
                             phrase = val,
+                            lowerPhrase = lval,
                             key = entry.key,
                             frontierPat = "%f[%a](" .. pat .. ")%f[%A]",
                         })
@@ -79,6 +95,7 @@ local function BuildWeavableCandidates()
                         local pat = MakeCaseInsensitivePattern(cleanTitle)
                         table.insert(list, {
                             phrase = cleanTitle,
+                            lowerPhrase = ltitle,
                             key = entry.key,
                             frontierPat = "%f[%a](" .. pat .. ")%f[%A]",
                         })
@@ -100,6 +117,7 @@ local function BuildWeavableCandidates()
                             local pat = MakeCaseInsensitivePattern(kw)
                             table.insert(list, {
                                 phrase = kw,
+                                lowerPhrase = lkw,
                                 key = topic.key,
                                 frontierPat = "%f[%a](" .. pat .. ")%f[%A]",
                             })
@@ -137,39 +155,51 @@ function ns.WeaveTextConnections(rawText)
     end
 
     local candidates = BuildWeavableCandidates()
-    if #candidates == 0 then
+    local numCandidates = #candidates
+    if numCandidates == 0 then
         return rawText, {}
     end
+
+    local lowerText = rawText:lower()
+    local spoilerFree = (ns.db and ns.db.spoilerFree == true) and true or false
+    local unlockedCache = {}
+    local loreByKey = ns.LoreByKey
+    local isEntryUnlocked = ns.IsEntryUnlocked
 
     local wovenText = rawText
     local tokens = {}
     local matchedKeys = {}
     local seenKeys = {}
 
-    for _, cand in ipairs(candidates) do
-        -- Strict Spoiler-Safe check: only highlight if target entity is unlocked
-        local canHighlight = true
-        if ns.db and ns.db.spoilerFree == true then
-            local targetEntry = ns.LoreByKey and ns.LoreByKey[cand.key]
-            if not targetEntry or not (ns.IsEntryUnlocked and ns.IsEntryUnlocked(targetEntry)) then
-                canHighlight = false
-            end
-        end
-
-        if canHighlight then
-            local frontierPat = cand.frontierPat
-
-            if wovenText:match(frontierPat) then
-                if not seenKeys[cand.key] then
-                    seenKeys[cand.key] = true
-                    table.insert(matchedKeys, cand.key)
+    for i = 1, numCandidates do
+        local cand = candidates[i]
+        -- Fast plain substring pre-check skips 99%+ of non-matching entries in O(1)
+        if lowerText:find(cand.lowerPhrase, 1, true) then
+            local canHighlight = true
+            if spoilerFree then
+                local cached = unlockedCache[cand.key]
+                if cached == nil then
+                    local targetEntry = loreByKey and loreByKey[cand.key]
+                    cached = (targetEntry and isEntryUnlocked and isEntryUnlocked(targetEntry)) and true or false
+                    unlockedCache[cand.key] = cached
                 end
+                canHighlight = cached
+            end
 
-                wovenText = wovenText:gsub(frontierPat, function(matchedWord)
-                    local idx = #tokens + 1
-                    tokens[idx] = "|cffffd100[" .. matchedWord .. "]|r"
-                    return "\001" .. idx .. "\002"
-                end)
+            if canHighlight then
+                local frontierPat = cand.frontierPat
+                if wovenText:match(frontierPat) then
+                    if not seenKeys[cand.key] then
+                        seenKeys[cand.key] = true
+                        table.insert(matchedKeys, cand.key)
+                    end
+
+                    wovenText = wovenText:gsub(frontierPat, function(matchedWord)
+                        local idx = #tokens + 1
+                        tokens[idx] = "|cffffd100[" .. matchedWord .. "]|r"
+                        return "\001" .. idx .. "\002"
+                    end)
+                end
             end
         end
     end
@@ -189,7 +219,7 @@ end
 -- -------------------------------------------------------------------------
 local function GetEntrySearchLower(entry)
     if entry._searchLower then
-        return entry._searchLower, entry._titleLower
+        return entry._searchLower, entry._titleLower, entry._zoneLower
     end
     local parts = {}
     if entry.title and entry.title ~= "" then parts[#parts + 1] = entry.title end
@@ -199,7 +229,8 @@ local function GetEntrySearchLower(entry)
     if entry.zone and entry.zone ~= "" then parts[#parts + 1] = entry.zone end
     entry._searchLower = table.concat(parts, " "):lower()
     entry._titleLower = (entry.title or ""):lower()
-    return entry._searchLower, entry._titleLower
+    entry._zoneLower = (entry.zone or ""):lower()
+    return entry._searchLower, entry._titleLower, entry._zoneLower
 end
 
 local function GetDossierCompiledPatterns(dossier)
@@ -210,37 +241,50 @@ local function GetDossierCompiledPatterns(dossier)
     local keywords = dossier.keywords or {}
     for _, kw in ipairs(keywords) do
         if type(kw) == "string" and #kw >= 3 then
-            local escapedKw = kw:gsub("[%^%$%(%)%%%.%[%]%*%+%-%?]", "%%%1"):lower()
-            table.insert(patterns, "%f[%a]" .. escapedKw .. "%f[%A]")
+            local kwLower = kw:lower()
+            local escapedKw = kwLower:gsub("[%^%$%(%)%%%.%[%]%*%+%-%?]", "%%%1")
+            table.insert(patterns, {
+                plain = kwLower,
+                pat = "%f[%a]" .. escapedKw .. "%f[%A]",
+            })
         end
     end
     dossier._compiledPatterns = patterns
     return patterns
 end
 
-function ns.RebuildLoreWeb()
+local DOSSIERS_PER_TICK = 2
+local rebuildGeneration = 0
+
+function ns.RebuildLoreWeb(sync)
+    rebuildGeneration = rebuildGeneration + 1
+    local myGen = rebuildGeneration
+
     ns.InvalidateWeaveCache()
 
-    ns.Backlinks = {}
-    ns.DossierClues = {}
+    if not ns.LoreEntries then
+        ns.Backlinks = {}
+        ns.DossierClues = {}
+        return
+    end
 
-    if not ns.LoreEntries then return end
-
+    local newBacklinks = {}
+    local newDossierClues = {}
     local backlinksSet = {}
 
     -- 1. Initialize backlink tables for all registered entries
     for _, entry in ipairs(ns.LoreEntries) do
-        ns.Backlinks[entry.key] = {}
+        newBacklinks[entry.key] = {}
         backlinksSet[entry.key] = {}
     end
 
     local function AddBacklink(targetKey, sourceKey)
         if not targetKey or not sourceKey or targetKey == sourceKey then return end
-        ns.Backlinks[targetKey] = ns.Backlinks[targetKey] or {}
+        newBacklinks[targetKey] = newBacklinks[targetKey] or {}
         backlinksSet[targetKey] = backlinksSet[targetKey] or {}
         if not backlinksSet[targetKey][sourceKey] then
             backlinksSet[targetKey][sourceKey] = true
-            table.insert(ns.Backlinks[targetKey], sourceKey)
+            table.insert(newBacklinks[targetKey], sourceKey)
         end
     end
 
@@ -253,7 +297,10 @@ function ns.RebuildLoreWeb()
         end
     end
 
-    -- 3. Topic Dossier Clustering with Strict Zone & Whole-Word Keyword Matching
+    -- Expose explicit backlinks right away
+    ns.Backlinks = newBacklinks
+
+    -- 3. Collect dossiers for clustering
     local dossiers = {}
     for _, entry in ipairs(ns.LoreEntries) do
         if entry.category == "Dossier" then
@@ -261,9 +308,17 @@ function ns.RebuildLoreWeb()
         end
     end
 
-    for _, dossier in ipairs(dossiers) do
+    local loreEntriesSnapshot = {}
+    for i = 1, #ns.LoreEntries do
+        loreEntriesSnapshot[i] = ns.LoreEntries[i]
+    end
+    local numEntries = #loreEntriesSnapshot
+    local loreByKey = ns.LoreByKey
+
+    local function ProcessDossier(dossier)
         local dKey = dossier.key
-        ns.DossierClues[dKey] = {}
+        local clues = {}
+        newDossierClues[dKey] = clues
 
         -- Preserve the pristine initial seed related list without runaway array expansion
         dossier._seedRelated = dossier._seedRelated or dossier.related or {}
@@ -271,42 +326,41 @@ function ns.RebuildLoreWeb()
 
         -- Seed with initial related keys
         for _, relKey in ipairs(dossier._seedRelated) do
-            if not cluesMap[relKey] and (not ns.LoreByKey or ns.LoreByKey[relKey]) then
+            if not cluesMap[relKey] and (not loreByKey or loreByKey[relKey]) then
                 cluesMap[relKey] = true
-                table.insert(ns.DossierClues[dKey], relKey)
+                clues[#clues + 1] = relKey
             end
         end
 
         local compiledPatterns = GetDossierCompiledPatterns(dossier)
-        local dZones = dossier.zones
-        local hasDossierZones = (dZones and #dZones > 0)
+        local numPatterns = #compiledPatterns
+        if numPatterns > 0 then
+            local dZonesLower = GetDossierZonesLower(dossier)
+            local hasDossierZones = (#dZonesLower > 0)
 
-        if #compiledPatterns > 0 then
-            for _, entry in ipairs(ns.LoreEntries) do
+            for i = 1, numEntries do
+                local entry = loreEntriesSnapshot[i]
                 if entry.key ~= dKey and entry.category ~= "Dossier" and not cluesMap[entry.key] then
-                    local hasKnownZone = entry.zone and entry.zone ~= "" and entry.zone ~= "Unknown" and entry.zone ~= "Azeroth"
+                    local searchLower, titleLower, zoneLower = GetEntrySearchLower(entry)
+                    local hasKnownZone = zoneLower ~= "" and zoneLower ~= "unknown" and zoneLower ~= "azeroth"
                     local inZone = true
                     if hasDossierZones and hasKnownZone then
-                        inZone = EntryMatchesDossierZones(dZones, entry.zone)
+                        inZone = EntryMatchesDossierZones(dZonesLower, zoneLower)
                     end
 
-                    local searchLower, titleLower = GetEntrySearchLower(entry)
                     local matched = false
-
                     if inZone then
-                        -- Entry's zone matches dossier's zones (or zone is generic):
-                        -- scan title, summary, story, npc, and zone using whole-word frontier matching
-                        for _, pat in ipairs(compiledPatterns) do
-                            if searchLower:match(pat) then
+                        for p = 1, numPatterns do
+                            local item = compiledPatterns[p]
+                            if searchLower:find(item.plain, 1, true) and searchLower:match(item.pat) then
                                 matched = true
                                 break
                             end
                         end
                     else
-                        -- Candidate entry is known to be in an outside zone:
-                        -- ONLY match if candidate title explicitly contains one of the proper-noun keywords!
-                        for _, pat in ipairs(compiledPatterns) do
-                            if titleLower:match(pat) then
+                        for p = 1, numPatterns do
+                            local item = compiledPatterns[p]
+                            if titleLower:find(item.plain, 1, true) and titleLower:match(item.pat) then
                                 matched = true
                                 break
                             end
@@ -315,40 +369,80 @@ function ns.RebuildLoreWeb()
 
                     if matched then
                         cluesMap[entry.key] = true
-                        table.insert(ns.DossierClues[dKey], entry.key)
+                        clues[#clues + 1] = entry.key
                     end
                 end
             end
         end
 
-        -- Ensure bi-directional backlinks point back to the Dossier from each clue
-        for _, clueKey in ipairs(ns.DossierClues[dKey]) do
-            AddBacklink(clueKey, dKey)
+        for i = 1, #clues do
+            AddBacklink(clues[i], dKey)
         end
     end
 
-    if ns.SendMessage then
-        ns.SendMessage("LORE_WEB_REBUILT")
+    local function FinishRebuild()
+        if myGen ~= rebuildGeneration then return end
+        ns.Backlinks = newBacklinks
+        ns.DossierClues = newDossierClues
+        if ns.SendMessage then
+            ns.SendMessage("LORE_WEB_REBUILT")
+        end
     end
+
+    if sync == true or not (C_Timer and C_Timer.After) or #dossiers <= DOSSIERS_PER_TICK then
+        for i = 1, #dossiers do
+            ProcessDossier(dossiers[i])
+        end
+        FinishRebuild()
+        return
+    end
+
+    local nextIndex = 1
+    local function Step()
+        if myGen ~= rebuildGeneration then return end
+        local limit = math.min(#dossiers, nextIndex + DOSSIERS_PER_TICK - 1)
+        for i = nextIndex, limit do
+            ProcessDossier(dossiers[i])
+        end
+        nextIndex = limit + 1
+        if nextIndex <= #dossiers then
+            C_Timer.After(0, Step)
+        else
+            FinishRebuild()
+        end
+    end
+
+    C_Timer.After(0, Step)
 end
 
 -- -------------------------------------------------------------------------
 -- 3. Debounced Lore Web Rebuild Scheduler
 -- -------------------------------------------------------------------------
 local loreWebRebuildTimer = nil
+local scheduleGeneration = 0
+
 function ns.ScheduleLoreWebRebuild(delay)
     delay = delay or 0.5
+    scheduleGeneration = scheduleGeneration + 1
+    local myScheduleGen = scheduleGeneration
     if loreWebRebuildTimer and loreWebRebuildTimer.Cancel then
         loreWebRebuildTimer:Cancel()
         loreWebRebuildTimer = nil
     end
-    if C_Timer and C_Timer.After then
-        C_Timer.After(delay, function()
+    if C_Timer and C_Timer.NewTimer then
+        loreWebRebuildTimer = C_Timer.NewTimer(delay, function()
+            if myScheduleGen ~= scheduleGeneration then return end
             loreWebRebuildTimer = nil
-            ns.RebuildLoreWeb()
+            ns.RebuildLoreWeb(false)
+        end)
+    elseif C_Timer and C_Timer.After then
+        C_Timer.After(delay, function()
+            if myScheduleGen ~= scheduleGeneration then return end
+            loreWebRebuildTimer = nil
+            ns.RebuildLoreWeb(false)
         end)
     else
-        ns.RebuildLoreWeb()
+        ns.RebuildLoreWeb(true)
     end
 end
 
